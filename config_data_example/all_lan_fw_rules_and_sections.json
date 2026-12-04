@@ -1,0 +1,94 @@
+{
+  "data": {
+    "policy": {
+      "socketLan": {
+        "policy": {
+          "enabled": false,
+          "sections": [
+            {
+              "section_index": 1,
+              "section_name": "Example LAN Section",
+              "section_id": "00000000-0000-0000-0000-000000000011"
+            }
+          ],
+          "audit": {
+            "publishedBy": "admin@example.com",
+            "publishedTime": "2024-01-01T00:00:00Z"
+          },
+          "revision": null,
+          "network_rules": [
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000010",
+                "name": "Example LAN Rule",
+                "description": "Example rule",
+                "section": {
+                  "name": "Example LAN Section"
+                },
+                "enabled": true,
+                "site": {
+                  "site": [
+                    {
+                      "name": "Example Site 1"
+                    }
+                  ],
+                  "group": []
+                },
+                "source": {
+                  "vlan": [],
+                  "ipRange": [],
+                  "group": [],
+                  "subnet": [],
+                  "networkInterface": [],
+                  "systemGroup": [],
+                  "host": [],
+                  "ip": [],
+                  "globalIpRange": [],
+                  "floatingSubnet": [],
+                  "siteNetworkSubnet": []
+                },
+                "destination": {
+                  "vlan": [],
+                  "ipRange": [],
+                  "subnet": [],
+                  "networkInterface": [],
+                  "systemGroup": [],
+                  "host": [],
+                  "ip": [],
+                  "globalIpRange": [],
+                  "group": [],
+                  "floatingSubnet": [],
+                  "siteNetworkSubnet": []
+                },
+                "direction": "BOTH",
+                "service": {
+                  "simple": [],
+                  "custom": []
+                },
+                "nat": {
+                  "enabled": false,
+                  "natType": "DYNAMIC_PAT"
+                },
+                "transport": "LAN"
+              },
+              "properties": [],
+              "firewall_rules": []
+            }
+          ],
+          "sub_policies": [],
+          "rules_in_sections": [
+            {
+              "index_in_section": 1,
+              "section_name": "Example LAN Section",
+              "rule_name": "Example LAN Rule"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,9 +1,20 @@
 # Changelog
 
-This repository is a consumer package (not a published, semver-tagged Terraform
-module), so entries are dated rather than versioned.
+This repository is a consumer package (not a published Terraform module).
+Entries are organized by version and release date.
 
-## 2026-11-24
+## 0.0.2 — 2026-12-04
+
+### Changes
+- Consolidated the per-folder Terraform configurations into a single root and
+  state, with dependency gates sequencing dependencies, configs, and policies.
+- Replaced the legacy bulk-apply workflow with `scripts/deploy_all.py`, offering
+  plan-by-default execution, guarded apply/destroy, and optional SCIM push.
+- Updated requirements to Terraform `>= 1.7.0` and Cato provider `>= 2.0.1`.
+- Refreshed deployment and brownfield-adoption documentation and removed
+  obsolete per-folder configuration and tooling.
+
+## 0.0.1 — 2026-11-24
 
 ### Changes
 - Pinned the Cato provider to `2.0.0` (now GA on the Terraform Registry) across

@@ -1,0 +1,55 @@
+{
+  "data": {
+    "policy": {
+      "dynamicIpAllocation": {
+        "policy": {
+          "enabled": false,
+          "rules": [
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000007",
+                "name": "Example DIA Rule",
+                "description": "Example rule",
+                "section": {
+                  "name": ""
+                },
+                "enabled": true,
+                "country": [],
+                "devicePostureProfile": [],
+                "platform": [],
+                "range": {
+                  "globalIpRange": {
+                    "name": "EMEA-ZTNA"
+                  }
+                },
+                "source": {
+                  "user": [],
+                  "usersGroup": []
+                }
+              },
+              "properties": []
+            }
+          ],
+          "sections": [],
+          "audit": {
+            "publishedBy": "admin@example.com",
+            "publishedTime": "2024-01-01T00:00:00Z"
+          },
+          "revision": null,
+          "policy_enabled": false,
+          "rules_in_sections": [
+            {
+              "index_in_section": 1,
+              "section_name": "",
+              "rule_name": "Example DIA Rule"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

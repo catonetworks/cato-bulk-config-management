@@ -1,0 +1,30 @@
+{
+  "connectors": [
+    {
+      "id": "1000016",
+      "name": "Example Connector",
+      "description": "Example ZTNA app connector",
+      "groupName": "Example Connector Group",
+      "type": "VIRTUAL",
+      "serialNumber": "EXAMPLE-SN-0001",
+      "socketId": null,
+      "socketModel": null,
+      "location": {
+        "address": "1 Example St",
+        "cityName": "New York",
+        "countryCode": "US",
+        "stateCode": "US-NY",
+        "timezone": "America/New_York"
+      },
+      "preferredPopLocation": {
+        "preferredOnly": false,
+        "automatic": true,
+        "primary": null,
+        "secondary": null
+      }
+    }
+  ],
+  "groups": [
+    "Example Connector Group"
+  ]
+}

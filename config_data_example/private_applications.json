@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1000017",
+    "name": "Example Private Application",
+    "description": "Example private application",
+    "internalAppAddress": "app.internal.example.com",
+    "allowIcmpProtocol": false,
+    "probingEnabled": false,
+    "published": true,
+    "creationTime": "2024-01-01T00:00:00Z",
+    "privateAppProbing": {
+      "type": "ICMP_PING",
+      "interval": 5,
+      "faultThresholdDown": 5
+    },
+    "protocolPorts": [
+      {
+        "protocol": "TCP",
+        "port": [
+          "443"
+        ],
+        "portRange": null
+      }
+    ],
+    "publishedAppDomain": {
+      "id": null,
+      "publishedAppDomain": "app.example.com",
+      "catoIp": null,
+      "connectorGroupName": "Example Connector Group"
+    }
+  }
+]

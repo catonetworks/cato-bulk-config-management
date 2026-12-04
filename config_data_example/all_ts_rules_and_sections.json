@@ -1,0 +1,46 @@
+{
+  "data": {
+    "policy": {
+      "terminalServer": {
+        "policy": {
+          "enabled": false,
+          "rules": [
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "section": {
+                  "name": ""
+                },
+                "enabled": false,
+                "allowedHostIP": {
+                  "name": "Example Host"
+                },
+                "id": "00000000-0000-0000-0000-000000000019",
+                "name": "Example TS Rule",
+                "description": "Example rule"
+              },
+              "properties": []
+            }
+          ],
+          "sections": [],
+          "audit": {
+            "publishedBy": "admin@example.com",
+            "publishedTime": "2024-01-01T00:00:00Z"
+          },
+          "revision": null,
+          "policy_enabled": false,
+          "rules_in_sections": [
+            {
+              "index_in_section": 1,
+              "section_name": "",
+              "rule_name": "Example TS Rule"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

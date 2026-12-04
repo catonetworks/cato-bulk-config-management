@@ -1,0 +1,87 @@
+{
+  "data": {
+    "policy": {
+      "privateAccess": {
+        "policy": {
+          "enabled": false,
+          "rules": [
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "properties": [],
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000012",
+                "name": "Example PA Rule",
+                "description": "Example rule",
+                "enabled": true,
+                "source": {
+                  "user": [],
+                  "usersGroup": [],
+                  "systemGroup": []
+                },
+                "platform": [],
+                "country": [],
+                "applications": {
+                  "application": [
+                    {
+                      "name": "Example Private Application"
+                    }
+                  ]
+                },
+                "connectionsOriginList": [],
+                "action": {
+                  "action": "ALLOW"
+                },
+                "tracking": {
+                  "event": {
+                    "enabled": true
+                  },
+                  "alert": {
+                    "enabled": false,
+                    "frequency": "HOURLY",
+                    "subscriptionGroup": [],
+                    "webhook": [],
+                    "mailingList": []
+                  }
+                },
+                "device": [],
+                "userAttributes": {
+                  "riskScore": {
+                    "category": "ANY",
+                    "operator": "GTE"
+                  }
+                },
+                "schedule": {
+                  "activeOn": "ALWAYS",
+                  "customTimeframe": null,
+                  "customRecurring": null
+                },
+                "activePeriod": {
+                  "useEffectiveFrom": false,
+                  "effectiveFrom": null,
+                  "useExpiresAt": false,
+                  "expiresAt": null
+                }
+              }
+            }
+          ],
+          "sections": [],
+          "audit": {
+            "publishedBy": "admin@example.com",
+            "publishedTime": "2024-01-01T00:00:00Z"
+          },
+          "revision": null,
+          "policy_enabled": false,
+          "rules_in_policy": [
+            {
+              "index_in_policy": 1,
+              "rule_name": "Example PA Rule"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

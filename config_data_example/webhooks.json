@@ -1,0 +1,11 @@
+[
+  {
+    "id": "1000006",
+    "name": "Example Webhook",
+    "enabled": true,
+    "url": "https://webhook.example.com/endpoint",
+    "requestMethod": "POST",
+    "relatedWebhookId": null,
+    "body": "{}"
+  }
+]

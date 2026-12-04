@@ -50,7 +50,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from purge.engine import confirm_account, guard_profile, log, run_one, set_config_dir  # noqa: E402
+from purge.engine import confirm_account, guard_profile, log, run_one  # noqa: E402
 from purge.families import ALL_KEYS  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -73,8 +73,9 @@ def main():
     parser.add_argument("--keep-going", action="store_true",
                         help="continue past a type that had failures")
     parser.add_argument("--config-dir", default=os.path.join(REPO_ROOT, "config_data"),
-                        help="config_data dir; enumeration snapshots land under "
-                             "<config-dir>/purge_snapshots, threaded to scim_sync too "
+                        help="ONLY used with --include-scim (threaded to scim_sync for the SCIM "
+                             "CSV dataset). The policy/dependency purge enumerates the live tenant "
+                             "in memory via `catocli export --stdout` and writes nothing to disk "
                              "(default: ./config_data)")
     parser.add_argument("--include-scim", action="store_true",
                         help="ALSO purge SCIM groups+users (opt-in, skipped by default -- mirrors "
@@ -87,7 +88,6 @@ def main():
     parser.add_argument("--json-report", default=None,
                         help="write combined results as JSON to this path")
     args = parser.parse_args()
-    set_config_dir(args.config_dir)
 
     keys = list(ALL_KEYS)
     if args.only:

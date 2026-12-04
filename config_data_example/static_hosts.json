@@ -1,0 +1,10 @@
+[
+  {
+    "id": "1000014",
+    "site_id": "1000015",
+    "site_name": "Example Site 1",
+    "name": "Example Host",
+    "ip": "10.0.0.50",
+    "mac_address": "00:00:5E:00:53:01"
+  }
+]

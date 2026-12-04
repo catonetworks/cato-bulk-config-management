@@ -1,0 +1,70 @@
+{
+  "data": {
+    "policy": {
+      "appTenantRestriction": {
+        "policy": {
+          "enabled": false,
+          "rules": [
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000005",
+                "name": "Example ATR Rule",
+                "description": "Example rule",
+                "section": {
+                  "name": ""
+                },
+                "enabled": true,
+                "application": {
+                  "name": "ChatGPT"
+                },
+                "headers": [],
+                "source": {
+                  "ip": [],
+                  "host": [],
+                  "site": [],
+                  "subnet": [],
+                  "ipRange": [],
+                  "globalIpRange": [],
+                  "networkInterface": [],
+                  "siteNetworkSubnet": [],
+                  "floatingSubnet": [],
+                  "user": [],
+                  "usersGroup": [],
+                  "group": [],
+                  "systemGroup": [],
+                  "country": []
+                },
+                "schedule": {
+                  "activeOn": "ALWAYS",
+                  "customTimeframe": null,
+                  "customRecurring": null
+                },
+                "action": "INJECT_HEADERS",
+                "severity": "HIGH"
+              },
+              "properties": []
+            }
+          ],
+          "sections": [],
+          "audit": {
+            "publishedBy": "admin@example.com",
+            "publishedTime": "2024-01-01T00:00:00Z"
+          },
+          "revision": null,
+          "policy_enabled": false,
+          "rules_in_sections": [
+            {
+              "index_in_section": 1,
+              "section_name": "",
+              "rule_name": "Example ATR Rule"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

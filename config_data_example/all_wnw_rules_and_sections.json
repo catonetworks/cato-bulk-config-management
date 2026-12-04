@@ -1,0 +1,118 @@
+{
+  "data": {
+    "policy": {
+      "wanNetwork": {
+        "policy": {
+          "enabled": false,
+          "rules": [
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000022",
+                "name": "Example WNW Rule",
+                "description": "Example rule",
+                "section": {
+                  "name": "Example WNW Section"
+                },
+                "enabled": true,
+                "ruleType": "INTERNET",
+                "routeType": "NONE",
+                "source": {
+                  "floatingSubnet": [],
+                  "globalIpRange": [],
+                  "group": [
+                    {
+                      "name": "Example Group"
+                    }
+                  ],
+                  "host": [],
+                  "ip": [],
+                  "ipRange": [],
+                  "networkInterface": [],
+                  "site": [],
+                  "siteNetworkSubnet": [],
+                  "subnet": [],
+                  "systemGroup": [],
+                  "user": [],
+                  "usersGroup": []
+                },
+                "destination": {
+                  "floatingSubnet": [],
+                  "globalIpRange": [],
+                  "group": [],
+                  "host": [],
+                  "ip": [],
+                  "ipRange": [],
+                  "networkInterface": [],
+                  "site": [],
+                  "siteNetworkSubnet": [],
+                  "subnet": [],
+                  "systemGroup": [],
+                  "user": [],
+                  "usersGroup": []
+                },
+                "application": {
+                  "appCategory": [],
+                  "application": [],
+                  "customApp": [],
+                  "customCategory": [],
+                  "customService": [],
+                  "customServiceIp": [],
+                  "domain": [],
+                  "fqdn": [],
+                  "service": []
+                },
+                "configuration": {
+                  "activeTcpAcceleration": true,
+                  "allocationIp": [],
+                  "backhaulingSite": [],
+                  "packetLossMitigation": false,
+                  "popLocation": [],
+                  "preserveSourcePort": false,
+                  "primaryTransport": {
+                    "primaryInterfaceRole": "AUTOMATIC",
+                    "secondaryInterfaceRole": "NONE",
+                    "transportType": "WAN"
+                  },
+                  "secondaryTransport": {
+                    "primaryInterfaceRole": "AUTOMATIC",
+                    "secondaryInterfaceRole": "NONE",
+                    "transportType": "NONE"
+                  }
+                },
+                "bandwidthPriority": {
+                  "name": "10"
+                },
+                "exceptions": []
+              },
+              "properties": []
+            }
+          ],
+          "sections": [
+            {
+              "section_index": 1,
+              "section_name": "Example WNW Section",
+              "section_id": "00000000-0000-0000-0000-000000000023"
+            }
+          ],
+          "audit": {
+            "publishedBy": "admin@example.com",
+            "publishedTime": "2024-01-01T00:00:00Z"
+          },
+          "revision": null,
+          "rules_in_sections": [
+            {
+              "index_in_section": 1,
+              "section_name": "Example WNW Section",
+              "rule_name": "Example WNW Rule"
+            }
+          ],
+          "policy_enabled": false
+        }
+      }
+    }
+  }
+}

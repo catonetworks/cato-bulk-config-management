@@ -1,0 +1,85 @@
+{
+  "data": {
+    "policy": {
+      "tlsInspect": {
+        "policy": {
+          "enabled": false,
+          "rules": [
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000018",
+                "name": "Example TLS Rule",
+                "description": "Example rule",
+                "section": {
+                  "name": ""
+                },
+                "enabled": true,
+                "source": {
+                  "user": [],
+                  "floatingSubnet": [],
+                  "globalIpRange": [],
+                  "group": [],
+                  "host": [],
+                  "subnet": [],
+                  "ipRangeTlsInspectSource": [],
+                  "networkInterface": [],
+                  "site": [],
+                  "systemGroup": [],
+                  "usersGroup": [],
+                  "ip": [],
+                  "siteNetworkSubnet": []
+                },
+                "platform": [],
+                "country": [],
+                "devicePostureProfile": [],
+                "connectionOrigin": "ANY",
+                "application": {
+                  "application": [],
+                  "appCategory": [],
+                  "country": [],
+                  "customApp": [],
+                  "customCategory": [],
+                  "customServiceIp": [],
+                  "domain": [],
+                  "fqdn": [],
+                  "subnet": [],
+                  "ip": [],
+                  "ipRangeTlsInspectApplication": [],
+                  "globalIpRange": [],
+                  "customService": [],
+                  "remoteAsn": [],
+                  "service": [],
+                  "tlsInspectCategory": []
+                },
+                "action": "BYPASS",
+                "untrustedCertificateAction": "ALLOW"
+              },
+              "properties": []
+            }
+          ],
+          "sections": [],
+          "audit": {
+            "publishedBy": "admin@example.com",
+            "publishedTime": "2024-01-01T00:00:00Z"
+          },
+          "revision": null,
+          "additionalAttributes": {
+            "defaultRuleAction": "INSPECT",
+            "defaultRuleUntrustedCertificateAction": "BLOCK"
+          },
+          "rules_in_sections": [
+            {
+              "index_in_section": 1,
+              "section_name": "",
+              "rule_name": "Example TLS Rule"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

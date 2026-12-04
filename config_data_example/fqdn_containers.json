@@ -1,0 +1,12 @@
+[
+  {
+    "id": "1000003",
+    "name": "Example FQDN Container",
+    "description": "Example FQDN container",
+    "mode": "INLINE",
+    "values": [
+      "example.com",
+      "www.example.com"
+    ]
+  }
+]

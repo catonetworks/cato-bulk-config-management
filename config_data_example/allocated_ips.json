@@ -1,0 +1,12 @@
+[
+  {
+    "id": "1000009",
+    "name": "New York - 192.0.2.100",
+    "description": "Example allocation",
+    "ip": "192.0.2.100",
+    "allocationType": "SYSTEM",
+    "popLocation": {
+      "name": "New York"
+    }
+  }
+]

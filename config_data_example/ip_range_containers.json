@@ -1,0 +1,14 @@
+[
+  {
+    "id": "1000004",
+    "name": "Example IP Range Container",
+    "description": "Example IP range container",
+    "mode": "INLINE",
+    "values": [
+      {
+        "from": "198.51.100.10",
+        "to": "198.51.100.20"
+      }
+    ]
+  }
+]

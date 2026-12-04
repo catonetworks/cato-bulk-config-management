@@ -1,276 +1,145 @@
 # Cato Bulk Config Management
 
 Infrastructure-as-code for managing a [Cato Networks](https://www.catonetworks.com/)
-SASE tenant's **sites, policies, and shared dependencies in bulk** — using
-Terraform plus the Cato CLI (`catocli`) — instead of hand-writing one resource
-per firewall rule or site.
+SASE tenant's **sites, policies, and shared objects in bulk** with Terraform.
 
-Each policy or object type is managed as **one JSON file** (exported from the
-live tenant with `catocli`) fed into a matching Cato bulk Terraform module. That
-JSON file *is* the backup of the policy: commit it after every export and you
-get a point-in-time, diffable, restorable copy of the whole configuration — and
-the same JSON can be replayed into a different tenant to replicate it.
+This repo manages **each bulk module from a single JSON file** in `config_data/`.
+One JSON file describes a whole policy (or object type); a matching Cato bulk
+Terraform module turns it into live configuration. That JSON file is also your
+**backup** — commit it after every export for a point-in-time, diffable,
+restorable copy of the tenant.  
 
-This package is fully **tenant-agnostic**: it ships with no account ids, profile
-names, or data. You supply your own `config_data/` exports and credentials.
-
-**Moving to a new account?** Start with the
-[Getting Started Guide to Account Migration](docs/getting-started.md)
-([one-page PDF](docs/getting-started-guide.pdf)): the two API keys to gather, the
-commands that run the before-you-migrate check, and what to do with its report.
+See [`config_data_example/`](config_data_example/) for a complete, generic,
+working sample set (one file per module, all cross-references resolved).
 
 ---
 
-## 1. Provider requirement (read first)
+## Modules & data structures
 
-Every folder pins the Cato Terraform provider to an **exact pre-release
-version**:
+Each JSON file maps to one published Cato bulk module on the Terraform Registry.
+Each module's page documents the exact **data structure** for its JSON.
+
+<details>
+<summary><strong>Registry modules (click to expand)</strong></summary>
+
+| Config | Module |
+|---|---|
+| Sites (sockets, network ranges, WAN interfaces) | [socket-bulk-sites](https://registry.terraform.io/modules/catonetworks/socket-bulk-sites/cato/latest) |
+| Internet Firewall | [bulk-if-rules](https://registry.terraform.io/modules/catonetworks/bulk-if-rules/cato/latest) |
+| WAN Firewall | [bulk-wf-rules](https://registry.terraform.io/modules/catonetworks/bulk-wf-rules/cato/latest) |
+| WAN Network | [bulk-wnw-rules](https://registry.terraform.io/modules/catonetworks/bulk-wnw-rules/cato/latest) |
+| TLS Inspection | [bulk-tls-rules](https://registry.terraform.io/modules/catonetworks/bulk-tls-rules/cato/latest) |
+| LAN Firewall | [bulk-lan-fw-rules](https://registry.terraform.io/modules/catonetworks/bulk-lan-fw-rules/cato/latest) |
+| Application Control | [bulk-app-control-rules](https://registry.terraform.io/modules/catonetworks/bulk-app-control-rules/cato/latest) |
+| Remote Port Forward | [bulk-rpf-rules](https://registry.terraform.io/modules/catonetworks/bulk-rpf-rules/cato/latest) |
+| Socket Bypass | [bulk-sb-rules](https://registry.terraform.io/modules/catonetworks/bulk-sb-rules/cato/latest) |
+| SDP Static IP Allocation | [bulk-ssia-rules](https://registry.terraform.io/modules/catonetworks/bulk-ssia-rules/cato/latest) |
+| Split Tunnel | [bulk-st-rules](https://registry.terraform.io/modules/catonetworks/bulk-st-rules/cato/latest) |
+| Site Web Proxy | [bulk-swp-rules](https://registry.terraform.io/modules/catonetworks/bulk-swp-rules/cato/latest) |
+| Terminal Server | [bulk-ts-rules](https://registry.terraform.io/modules/catonetworks/bulk-ts-rules/cato/latest) |
+| Anti-Malware File Hash | [bulk-amfh-rules](https://registry.terraform.io/modules/catonetworks/bulk-amfh-rules/cato/latest) |
+| Always-On | [bulk-ao-rules](https://registry.terraform.io/modules/catonetworks/bulk-ao-rules/cato/latest) |
+| App Tenant Restriction | [bulk-atr-rules](https://registry.terraform.io/modules/catonetworks/bulk-atr-rules/cato/latest) |
+| Client Connectivity | [bulk-cc-rules](https://registry.terraform.io/modules/catonetworks/bulk-cc-rules/cato/latest) |
+| Dynamic IP Allocation | [bulk-dia-rules](https://registry.terraform.io/modules/catonetworks/bulk-dia-rules/cato/latest) |
+| Private Access | [bulk-private-access](https://registry.terraform.io/modules/catonetworks/bulk-private-access/cato/latest) |
+
+</details>
+
+Shared objects (global IP ranges, custom applications, FQDN/IP-range containers,
+mailing lists, subscription groups, webhooks, DHCP relay groups, allocated IPs,
+groups, app connectors, private apps) are managed as native resources from the
+[`catonetworks/cato`](https://registry.terraform.io/providers/catonetworks/cato/latest)
+provider (**>= 2.0.1**, resolves directly from the registry). Requires Terraform
+**>= 1.7.0**.
+
+---
+
+## Authentication
+
+Authenticate with **either an API key or a catocli profile**.
+
+**Simplest — environment variables** (no code changes; the provider reads these
+directly):
+
+```bash
+# Option A — API key
+export CATO_TOKEN="your-api-key"
+export CATO_ACCOUNT_ID="your-account-id"
+
+# Option B — catocli profile (from ~/.cato/credentials)
+export CATO_PROFILE="your-profile"
+```
+
+**Or in the provider block** (`providers.tf`) — the same two options:
 
 ```hcl
-cato = {
-  source  = "catonetworks/cato"
-  version = "= 2.0.0"
+# Option A — API key
+provider "cato" {
+  token      = var.cato_token
+  account_id = var.account_id
+}
+
+# Option B — catocli profile
+provider "cato" {
+  profile = var.cato_profile
 }
 ```
 
-Version `2.0.0` is **published to the public Terraform Registry**
-and is resolved **directly from the registry** — there is **no filesystem
-mirror and no `dev_overrides`**. Because it is a pre-release, Terraform only
-selects it when a configuration pins it explicitly (which these folders do).
+Set the variables (`cato_token`, `account_id`, `cato_profile`) in
+`terraform.tfvars` or via `TF_VAR_*`. `providers.tf` ships with the profile line
+active and the token/account lines commented — uncomment whichever option you
+use. An explicit `token`/`account_id` always overrides a profile.
 
-Make sure your Terraform CLI config resolves providers from the registry.
-A minimal `~/.terraformrc` (or a file pointed at by `TF_CLI_CONFIG_FILE`) is:
-
-```hcl
-provider_installation {
-  direct {}
-}
-```
-
-If your personal `~/.terraformrc` contains `dev_overrides`, use a clean config
-for these folders:
-
-```bash
-printf 'provider_installation {\n  direct {}\n}\n' > /tmp/clean.tfrc
-export TF_CLI_CONFIG_FILE=/tmp/clean.tfrc
-```
-
-Requires Terraform `>= 1.7.0` (the dependency/migration folders use
-`import`/`removed` blocks with `for_each`).
-
-### Cato CLI requirement
-
-The export/import workflows and the bundled scripts require the Cato CLI
-(`catocli`) **version 3.3.0**:
-
-```bash
-pip install catocli==3.3.0
-```
+> **Setting up catocli & multiple profiles:** the profile approach uses the Cato
+> CLI, which stores named profiles in `~/.cato/credentials` (one per tenant).
+> See the [catocli documentation](https://github.com/catonetworks/cato-cli) and
+> its [profiles guide](https://github.com/catonetworks/cato-cli/blob/main/PROFILES.md).
+> Quick start:
+>
+> ```bash
+> pip install catocli
+> catocli configure set --profile <name>   # add a profile (prompts for token + account id)
+> catocli configure list                    # list configured profiles
+> catocli configure use <name>              # select the active profile
+> ```
 
 ---
 
-## 2. Repository layout and deploy order
+## Deploy
 
-Folders are numbered in dependency order — some object types reference others by
-name, so they must be created first:
-
-| Folder | Contents |
-|---|---|
-| `0-dependencies/` | Global IP ranges, custom applications, FQDN / IP-range containers, mailing lists, subscription groups, webhooks, DHCP relay groups, allocated IPs |
-| `0-scim-users/` | SCIM user / user-group replication docs (driven by `scripts/scim_sync.py`; no Terraform) |
-| `1-sites/` | Socket sites, network ranges, WAN interfaces, static hosts, vSocket / IPSec / interconnect placeholder sites |
-| `2-app-connectors/` | ZTNA app connectors + private applications |
-| `3-groups/` | Groups (members are site-scoped, so this deploys after sites) |
-| `4-policies/*/` | 18 policy families, one subfolder each (internet-firewall, wan-firewall, wan-network, tls-inspection, lan-firewall, application-control, remote-port-forward, socket-bypass, sdp-static-ip-allocation, split-tunnel, site-web-proxy, terminal-server, anti-malware-file-hash, always-on, app-tenant-restriction, client-connectivity, dynamic-ip-allocation, private-access) |
-| `config_data/` | **Shared, repo-root** JSON exports — one file per type (see `config_data/fixtures/` for the shapes) |
-| `scripts/` | Automation: bulk apply, purge, SCIM sync, config validation, scrub check |
-| `docs/` | Design docs and runbooks |
-
-Deploy order is `0-dependencies` → (SCIM push) → `1-sites` → `2-app-connectors`
-→ `3-groups` → `4-policies/*`. `scripts/bulk_apply.py`'s
-`FOLDER_SEQUENCE` is the source of truth for the run order. Each folder is also
-independently `terraform init`/`plan`/`apply`-able.
-
-### Module sources (pinned registry versions)
-
-Site and policy folders source a published `catonetworks/*/cato` bulk module,
-pinned to an exact version. Each `main.tf` keeps a commented-out local-clone
-`source` line beneath for module development.
-
-| Folder | Module |
-|---|---|
-| `1-sites/` | [`catonetworks/socket-bulk-sites/cato`](https://registry.terraform.io/modules/catonetworks/socket-bulk-sites/cato) |
-| `4-policies/internet-firewall/` | [`catonetworks/bulk-if-rules/cato`](https://registry.terraform.io/modules/catonetworks/bulk-if-rules/cato) |
-| `4-policies/wan-firewall/` | [`catonetworks/bulk-wf-rules/cato`](https://registry.terraform.io/modules/catonetworks/bulk-wf-rules/cato) |
-| `4-policies/wan-network/` | [`catonetworks/bulk-wnw-rules/cato`](https://registry.terraform.io/modules/catonetworks/bulk-wnw-rules/cato) |
-| `4-policies/tls-inspection/` | [`catonetworks/bulk-tls-rules/cato`](https://registry.terraform.io/modules/catonetworks/bulk-tls-rules/cato) |
-| `4-policies/lan-firewall/` | [`catonetworks/bulk-lan-fw-rules/cato`](https://registry.terraform.io/modules/catonetworks/bulk-lan-fw-rules/cato) |
-| `4-policies/application-control/` | [`catonetworks/bulk-app-control-rules/cato`](https://registry.terraform.io/modules/catonetworks/bulk-app-control-rules/cato) |
-| `4-policies/remote-port-forward/` | [`catonetworks/bulk-rpf-rules/cato`](https://registry.terraform.io/modules/catonetworks/bulk-rpf-rules/cato) |
-| `4-policies/socket-bypass/` | [`catonetworks/bulk-sb-rules/cato`](https://registry.terraform.io/modules/catonetworks/bulk-sb-rules/cato) |
-| `4-policies/sdp-static-ip-allocation/` | [`catonetworks/bulk-ssia-rules/cato`](https://registry.terraform.io/modules/catonetworks/bulk-ssia-rules/cato) |
-| `4-policies/split-tunnel/` | [`catonetworks/bulk-st-rules/cato`](https://registry.terraform.io/modules/catonetworks/bulk-st-rules/cato) |
-| `4-policies/site-web-proxy/` | [`catonetworks/bulk-swp-rules/cato`](https://registry.terraform.io/modules/catonetworks/bulk-swp-rules/cato) |
-| `4-policies/terminal-server/` | [`catonetworks/bulk-ts-rules/cato`](https://registry.terraform.io/modules/catonetworks/bulk-ts-rules/cato) |
-| `4-policies/anti-malware-file-hash/` | [`catonetworks/bulk-amfh-rules/cato`](https://registry.terraform.io/modules/catonetworks/bulk-amfh-rules/cato) |
-| `4-policies/always-on/` | [`catonetworks/bulk-ao-rules/cato`](https://registry.terraform.io/modules/catonetworks/bulk-ao-rules/cato) |
-| `4-policies/app-tenant-restriction/` | [`catonetworks/bulk-atr-rules/cato`](https://registry.terraform.io/modules/catonetworks/bulk-atr-rules/cato) |
-| `4-policies/client-connectivity/` | [`catonetworks/bulk-cc-rules/cato`](https://registry.terraform.io/modules/catonetworks/bulk-cc-rules/cato) |
-| `4-policies/dynamic-ip-allocation/` | [`catonetworks/bulk-dia-rules/cato`](https://registry.terraform.io/modules/catonetworks/bulk-dia-rules/cato) |
-| `4-policies/private-access/` | [`catonetworks/bulk-private-access/cato`](https://registry.terraform.io/modules/catonetworks/bulk-private-access/cato) |
-
-`0-dependencies/`, `2-app-connectors/`, and `3-groups/` use native
-provider resources inline (no wrapper module).
-
----
-
-## 3. Quickstart (standalone)
+**Plain Terraform** (works with either auth option above):
 
 ```bash
-# 1. Clone this repo.
-git clone <this-repo-url> cato-bulk-config-management
-cd cato-bulk-config-management
-
-# 2. Populate config_data/ with YOUR tenant's exports (one JSON per type).
-#    See config_data/fixtures/ for a tenant-agnostic example of every file's
-#    shape, and each folder's README for the exact `catocli export` command.
-#    To try the shapes end to end first, point a folder at the fixtures:
-mkdir -p config_data
-cp config_data/fixtures/*.json config_data/   # or run catocli export ...
-
-# 3. Provide credentials (see Authentication below). Either a tfvars file:
-cd 0-dependencies
-cp terraform.tfvars.example terraform.tfvars   # then edit
-#    ...or a catocli profile (CATO_PROFILE=<profile>).
-
-# 4. Standard per-folder workflow:
-export TF_CLI_CONFIG_FILE=/tmp/clean.tfrc   # registry-direct (see section 1)
 terraform init
-terraform validate
-terraform plan        # should show no changes if config_data matches the tenant
+terraform plan
 terraform apply
 ```
 
-To drive every folder in order from one place, use the bulk orchestrator:
+**Or the bulk-apply script** (`scripts/deploy_all.py`, profile-based — one state,
+one apply, with safety guards):
 
 ```bash
-python3 scripts/bulk_apply.py --profile <profile> --config-dir ./config_data           # plan all
-python3 scripts/bulk_apply.py --profile <profile> --config-dir ./config_data --mode apply
+python3 scripts/deploy_all.py --profile <profile>               # plan (default)
+python3 scripts/deploy_all.py --profile <profile> --mode apply  # apply
 ```
 
-`--config-dir` is threaded to Terraform as `TF_VAR_config_data_dir` (absolute)
-and to the validate / SCIM sub-steps, so a single flag redirects every folder's
-`file()` reads at an external data set.
+The script authenticates from a named catocli profile. If you only have an API
+key (no profile), use the plain `terraform` commands above.
+
+> Point either path at a different data set with `--config-dir <dir>` (script) or
+> `-var config_data_dir=<dir>` (Terraform) — e.g. `config_data_example`.
 
 ---
 
-## 4. Authentication
+## Exporting config from a tenant
 
-Each folder's provider accepts credentials three ways; the token/account
-variables are generic (`cato_token`, `account_id`) and default to `null`, and an
-optional `cato_profile` wires catocli-profile auth into the provider.
-
-**Option A — explicit credentials** (`terraform.tfvars`):
-
-```hcl
-cato_token = "your-api-token"   # sensitive
-account_id = "your-account-id"
-```
-
-**Option B — catocli profile** (no tfvars needed):
+Use `catocli` to export live config into `config_data/` — one type or everything:
 
 ```bash
-CATO_PROFILE=<profile> terraform plan
+catocli export all        # every type at once, into config_data/
+catocli export <type>     # a single type (run `catocli export --help` to list types)
 ```
 
-The repo scripts always authenticate from a named catocli profile
-(`~/.cato/credentials`) via `scripts/cato_profile.py` and never trust
-shell-exported `TF_VAR_*`.
-
----
-
-## 5. `config_data/` and fixtures
-
-`config_data/` is shared at the repo root — one JSON export per type, referenced
-as `../config_data/...` (top-level folders) or `../../config_data/...`
-(`4-policies/*`) via a `config_data_dir` variable that each folder defaults to
-its own relative path. Override it with `-var config_data_dir=/abs/path` or
-`TF_VAR_config_data_dir` (that's what `--config-dir` sets).
-
-The committed `config_data/fixtures/` directory holds a **tenant-agnostic
-example of every file the folders read**, using RFC 5737 documentation IP ranges
-(`192.0.2.0/24`, `198.51.100.0/24`), `example.com`, and placeholder ids. Use it
-to see each file's shape and to smoke-test the stack before wiring real exports.
-Everything else under `config_data/` is gitignored (point-in-time tenant data).
-
-> `4-policies/wan-network/` and `4-policies/remote-port-forward/` additionally
-> expose their own `*_json_file_path` variables (they remap allocated-IP display
-> names per target tenant); they keep those explicit path vars rather than
-> `config_data_dir`.
-
----
-
-## 6. Scripts and the source-tenant guard
-
-| Script | Purpose |
-|---|---|
-| `scripts/bulk_apply.py` | Plan/apply/deploy/destroy every folder in order |
-| `scripts/export_source.py` | Exports the source account for a migration (`catocli export all`, static hosts on every site type, webhooks) and carries on past any type the key is refused for lack of permission, recording it in `config_data/export_report.json` for the check to report |
-| `scripts/preflight_check.py` | Before-you-migrate dependency check: compares source and target (licences, PoPs, SCIM/IdP users and groups, CMA-only objects, features, factory rules) and lists what to enable or create first, plus a Cato-branded readiness report for the customer (HTML, `--pdf` for PDF). See [docs/preflight-check.md](docs/preflight-check.md) |
-| `scripts/purge_all.py` + `scripts/purge/` | Clear all policies/dependencies from a TARGET tenant |
-| `scripts/scim_sync.py` | Export/push/purge SCIM users + groups |
-| `scripts/validate_config_data.py` | Lint `config_data/` before a plan/apply |
-| `scripts/export_webhooks.py` | Export webhooks (with structural fields) to `config_data/` |
-| `scripts/cato_profile.py` | Shared credential/profile helper |
-| `scripts/scrub_check` | Fail if any tenant-specific identifier leaked into the tree |
-
-All of them accept `--config-dir` (default `./config_data`).
-
-**Source-tenant guard (configure your own).** The destructive scripts (purge,
-SCIM push/purge, bulk apply) refuse to operate against a *protected* account or
-profile. This package ships with an **empty** protected list — nothing is
-protected until you declare it. Set your own guard in either place (they merge):
-
-`cbcm.config.json` at the repo root (copy `cbcm.config.json.example`):
-
-```json
-{
-  "protected_accounts": ["12345"],
-  "protected_profiles": ["prod", "prod-readonly"]
-}
-```
-
-…or environment variables (comma-separated):
-
-```bash
-export CBCM_PROTECTED_ACCOUNTS="12345,67890"
-export CBCM_PROTECTED_PROFILES="prod,prod-readonly"
-```
-
-A protected account/profile can never be purged or SCIM-pushed (no override
-flag), and `bulk_apply.py` requires `--source-tenant-apply` to apply to it.
-
-Purge and SCIM push/purge default to a dry run; `--execute` requires an
-interactive TTY and a typed confirmation of the resolved account id.
-
----
-
-## 7. Before publishing / in CI
-
-```bash
-scripts/scrub_check                    # must exit 0 (no tenant identifiers)
-python3 scripts/validate_config_data.py --config-dir config_data/fixtures
-terraform fmt -recursive -check
-```
-
----
-
-## 8. Brownfield state adoption
-
-Some folders ship a `migration.tf.parked` file: native Terraform `import`
-blocks that adopt existing live objects into state. Rename it to `migration.tf`
-to activate, run `terraform plan` (a clean adoption reads `N to import, 0 to
-add, 0 to change, 0 to destroy` — any "change" means your JSON is stale,
-re-export rather than overwrite the live tenant), apply once, then delete it.
-`scripts/bulk_apply.py --park-migrations` / `--unpark-migrations` toggle them in
-bulk. See each folder's README for per-type import-id formats.
+Commit the exported JSON to keep a versioned, restorable backup of the tenant,
+and replay it into another tenant to replicate the configuration.

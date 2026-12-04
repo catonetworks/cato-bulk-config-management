@@ -22,6 +22,7 @@ Safety model (shared with scim_sync.py / bulk_apply.py):
 """
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -30,24 +31,12 @@ from cato_profile import catocli_env, get_profile, load_protected, warn_if_unpro
 from purge.families import DepType, PolicyFamily, lookup  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-# Repo convention: all catocli export data stays under config_data/ in the
-# working directory -- never system temp dirs. Enumeration snapshots are
-# gitignored and left on disk as the record of what each purge run saw.
-# Overridable via set_config_dir() (wired to --config-dir).
-SNAPSHOT_DIR = os.path.join(REPO_ROOT, "config_data", "purge_snapshots")
 
 # Configurable source-tenant guard -- defaults to EMPTY (nothing protected)
 # until the operator declares a source tenant via cbcm.config.json or the
 # CBCM_PROTECTED_ACCOUNTS / CBCM_PROTECTED_PROFILES env vars. There is NO
 # override flag -- a declared protected account/profile can never be purged.
 PROTECTED_ACCOUNTS, PROTECTED_PROFILES = load_protected()
-
-
-def set_config_dir(config_dir):
-    """Point the enumeration-snapshot dir at <config_dir>/purge_snapshots."""
-    global SNAPSHOT_DIR
-    SNAPSHOT_DIR = os.path.join(os.path.abspath(config_dir), "purge_snapshots")
-    return SNAPSHOT_DIR
 
 # Section names that are never deleted (catch-all / platform defaults).
 PROTECTED_SECTION_MARKERS = ("catch all", "catch-all", "default")
@@ -116,26 +105,43 @@ def run_catocli(profile_name, *args):
 
 
 def export_json(profile_name, export_type):
-    snap_dir = os.path.join(SNAPSHOT_DIR, profile_name)
-    os.makedirs(snap_dir, exist_ok=True)
-    filename = f"{export_type}.json"
-    path = os.path.join(snap_dir, filename)
-    if os.path.exists(path):
-        os.remove(path)  # stale snapshot from a prior run
-    ok, output = run_catocli(
-        profile_name, "export", export_type,
-        "--output-directory", snap_dir, "--json-filename", filename,
+    """Enumerate <export_type> on the live TARGET tenant, in memory.
+
+    Discovers what to delete by querying the tenant on the fly via
+    `catocli export <type> --stdout`, capturing the JSON from stdout. Nothing is
+    ever read from or written to config_data or any repo-local file. `--stdout`
+    sends the data to stdout and the run summary (plus progress + any error) to
+    stderr, so we capture the two streams separately.
+
+    Supports a totally empty tenant / 0 objects of this type: an empty result
+    (empty stdout, or a `[]` / `{"<key>": []}` payload) returns the empty
+    structure, which the caller's enumerate_* then yields as zero items -- never
+    an error. Real failures (non-zero exit, or an error-shaped stderr summary)
+    raise; catocli exits 0 even on API errors, so we scan stderr for an
+    `"error"/"errors"` key but NOT a bare `{"success": false, "message": "No X
+    found"}` empty result.
+    """
+    result = subprocess.run(
+        ["catocli", "export", export_type, "--stdout"],
+        env=catocli_env(profile_name), capture_output=True, text=True,
     )
-    if not ok:
-        raise RuntimeError(f"catocli export {export_type} failed:\n{output}")
-    if not os.path.exists(path):
-        # Reported OK but wrote no file -- an empty result (e.g. catocli's
-        # "No sites found in account"). Real errors (permission denied, etc.)
-        # carry an error key and were already caught above as not-ok, so a
-        # missing file here means zero objects.
-        return []
-    with open(path) as f:
-        return json.load(f)
+    if result.returncode != 0:
+        raise RuntimeError(
+            f"catocli export {export_type} failed (rc={result.returncode}):\n"
+            f"{(result.stderr or '').strip()[-800:]}")
+    if re.search(r'"errors?"\s*:', result.stderr or ""):
+        raise RuntimeError(
+            f"catocli export {export_type} reported an error:\n"
+            f"{(result.stderr or '').strip()[-800:]}")
+    data_str = (result.stdout or "").strip()
+    if not data_str:
+        return []  # empty tenant / zero objects for this type
+    try:
+        return json.loads(data_str)
+    except ValueError as exc:
+        raise RuntimeError(
+            f"catocli export {export_type} --stdout returned non-JSON on stdout: "
+            f"{exc}\n{data_str[:400]}")
 
 
 def is_protected_section(name):
@@ -385,10 +391,41 @@ def purge_dep_type(profile_name, dep: DepType, report: Report):
             ok, out = run_catocli(profile_name, "mutation", "customAppData",
                                   "deleteCustomApplication", json.dumps(payload))
             report.record("custom_application", name, ok, "" if ok else out[-300:])
-    elif dep.key == "sites":
-        # removeSite cascades the site's network ranges / interfaces / wifi /
-        # static hosts. Groups (site-scoped members) are already purged (earlier tier).
+    elif dep.key in ("sites", "ipsec_sites", "vsocket_sites", "interconnect_sites"):
+        # removeSite deletes ANY site type by id and cascades the site's network
+        # ranges / interfaces / wifi / static hosts. All site types purge in this
+        # tier (before the account-dependency tier) so that IPSec/vSocket/etc.
+        # sites release the public allocated IPs they pin ("IP is used by IPSec
+        # site") before allocated_ips is torn down. Groups (site-scoped members)
+        # are already purged in the earlier tier.
+        #
+        # Cloud Interconnect sites are the one exception: removeSite refuses
+        # ("You must delete the connections before deleting the site.") while
+        # the site still owns a physical connection (one per HA role). The
+        # enriched interconnect_sites export carries each site's connections[]
+        # (id + ha_role), which enumerate_dep's plain (id, name) tuples don't
+        # -- so for this dep key only, look the site back up in the raw export
+        # to get its connections[] and delete each one first.
+        raw_sites_by_id = {}
+        if dep.key == "interconnect_sites":
+            raw_items = data.get(dep.list_key, []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
+            raw_sites_by_id = {
+                str(s.get("id")): s for s in raw_items if isinstance(s, dict) and s.get("id")
+            }
         for obj_id, name in items:
+            if dep.key == "interconnect_sites":
+                connections = (raw_sites_by_id.get(str(obj_id)) or {}).get("connections") or []
+                for conn in connections:
+                    conn_id = conn.get("id")
+                    if not conn_id:
+                        continue
+                    conn_label = f"{name} ({conn.get('ha_role', '?')})"
+                    conn_payload = {"removeCloudInterconnectPhysicalConnectionInput": {"id": conn_id}}
+                    conn_ok, conn_out = run_catocli(
+                        profile_name, "mutation", "site",
+                        "removeCloudInterconnectPhysicalConnection", json.dumps(conn_payload))
+                    report.record("cloud_interconnect_connection", conn_label, conn_ok,
+                                  "" if conn_ok else conn_out[-300:])
             payload = {"siteId": str(obj_id)}
             ok, out = run_catocli(profile_name, "mutation", "site",
                                   "removeSite", json.dumps(payload))
@@ -493,8 +530,20 @@ def inventory(profile_name, item):
     else:
         items = enumerate_dep(data, item)
         singular = item.key[:-1] if item.key.endswith("s") else item.key
+        raw_sites_by_id = {}
+        if item.key == "interconnect_sites":
+            raw_items = data.get(item.list_key, []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
+            raw_sites_by_id = {
+                str(s.get("id")): s for s in raw_items if isinstance(s, dict) and s.get("id")
+            }
         count = 0
         for obj_id, name in items:
+            if item.key == "interconnect_sites":
+                for conn in (raw_sites_by_id.get(str(obj_id)) or {}).get("connections") or []:
+                    lines.append(
+                        f"  would delete cloud_interconnect_connection: "
+                        f"{name} ({conn.get('ha_role', '?')})")
+                    count += 1
             if is_protected_dep(item, obj_id):
                 lines.append(f"  would SKIP {singular}: {name} (system)")
             else:
@@ -539,13 +588,9 @@ def main_single(key):
                        help="print the would-delete inventory (default)")
     group.add_argument("--execute", action="store_true",
                        help="actually delete (interactive confirmation required)")
-    parser.add_argument("--config-dir", default=os.path.join(REPO_ROOT, "config_data"),
-                        help="config_data dir; enumeration snapshots land under "
-                             "<config-dir>/purge_snapshots (default: ./config_data)")
     parser.add_argument("--json-report", default=None,
                         help="write the detailed result as JSON to this path")
     args = parser.parse_args()
-    set_config_dir(args.config_dir)
 
     profile = guard_profile(args.profile)
     log(f"target: profile {args.profile!r} -> account {profile['account_id']}")

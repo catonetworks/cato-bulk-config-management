@@ -1,0 +1,75 @@
+{
+  "sites": [
+    {
+      "id": "1000010",
+      "name": "Example Site 1",
+      "description": "Example branch site",
+      "connection_type": "SOCKET_X1500",
+      "type": "BRANCH",
+      "license_id": null,
+      "license_bw": null,
+      "wan_interfaces": [],
+      "wifi_ssids": [],
+      "site_location": {
+        "timezone": "America/New_York",
+        "stateCode": "US-NY",
+        "countryCode": "US",
+        "city": "New York",
+        "address": null,
+        "countryName": "United States",
+        "stateName": "New York"
+      },
+      "native_range": {
+        "subnet": "10.0.0.0/24",
+        "range_name": "Native Range",
+        "interface_id": "1000011",
+        "interface_name": "LAN",
+        "index": "INT_5",
+        "dest_type": "LAN",
+        "lag_min_links": null,
+        "range_id": "1000012",
+        "vlan": null,
+        "mdns_reflector": false,
+        "gateway": null,
+        "range_type": "VLAN",
+        "translated_subnet": "10.0.0.0/24",
+        "internet_only": false,
+        "local_ip": "10.0.0.1",
+        "dhcp_settings": {
+          "dhcp_type": "ACCOUNT_DEFAULT",
+          "ip_range": null,
+          "relay_group_id": null,
+          "relay_group_name": null,
+          "dhcp_microsegmentation": null
+        }
+      },
+      "lan_interfaces": [
+        {
+          "default_lan": true,
+          "network_ranges": [
+            {
+              "id": "1000013",
+              "name": "Example LAN Range",
+              "subnet": "10.0.1.0/24",
+              "vlan": null,
+              "mdns_reflector": false,
+              "gateway": "10.0.1.1",
+              "range_type": "Routed",
+              "translated_subnet": "10.0.1.0/24",
+              "internet_only": false,
+              "local_ip": null,
+              "interface_index": "LAN1",
+              "dhcp_settings": {
+                "dhcp_type": "DHCP_DISABLED",
+                "ip_range": null,
+                "relay_group_id": null,
+                "relay_group_name": null,
+                "dhcp_microsegmentation": null
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "data": {
+    "policy": {
+      "remotePortFwd": {
+        "policy": {
+          "enabled": false,
+          "rules": [
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000013",
+                "name": "Example RPF Rule",
+                "description": "Example rule",
+                "section": {
+                  "name": ""
+                },
+                "enabled": true,
+                "externalIp": {
+                  "name": "New York - 192.0.2.100"
+                },
+                "externalPortRange": {
+                  "from": 443,
+                  "to": 443
+                },
+                "internalIp": "10.0.0.50",
+                "internalPortRange": {
+                  "from": 443,
+                  "to": 443
+                },
+                "forwardIcmp": true,
+                "remoteIPs": {
+                  "globalIpRange": [],
+                  "ip": [],
+                  "ipRange": [],
+                  "subnet": []
+                },
+                "restrictionType": "ALLOW_LIST",
+                "tracking": {
+                  "enabled": false,
+                  "frequency": "HOURLY",
+                  "subscriptionGroup": [],
+                  "webhook": [],
+                  "mailingList": []
+                }
+              },
+              "properties": []
+            }
+          ],
+          "sections": [],
+          "audit": {
+            "publishedBy": "admin@example.com",
+            "publishedTime": "2024-01-01T00:00:00Z"
+          },
+          "revision": null,
+          "policy_enabled": false,
+          "rules_in_sections": [
+            {
+              "index_in_section": 1,
+              "section_name": "",
+              "rule_name": "Example RPF Rule"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

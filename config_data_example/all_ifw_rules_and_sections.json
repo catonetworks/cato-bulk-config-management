@@ -1,0 +1,132 @@
+{
+  "data": {
+    "policy": {
+      "internetFirewall": {
+        "policy": {
+          "enabled": false,
+          "rules": [
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000008",
+                "name": "Example IFW Rule",
+                "description": "Example rule",
+                "section": {
+                  "name": "Example IFW Section"
+                },
+                "enabled": true,
+                "activePeriod": {
+                  "effectiveFrom": null,
+                  "expiresAt": null,
+                  "useEffectiveFrom": false,
+                  "useExpiresAt": false
+                },
+                "source": {
+                  "ip": [],
+                  "host": [],
+                  "site": [],
+                  "subnet": [],
+                  "ipRange": [],
+                  "globalIpRange": [],
+                  "networkInterface": [],
+                  "siteNetworkSubnet": [],
+                  "floatingSubnet": [],
+                  "user": [],
+                  "usersGroup": [],
+                  "group": [
+                    {
+                      "name": "Example Group"
+                    }
+                  ],
+                  "systemGroup": []
+                },
+                "connectionOrigin": "ANY",
+                "country": [],
+                "device": [],
+                "deviceOS": [],
+                "deviceAttributes": {
+                  "category": [],
+                  "type": [],
+                  "model": [],
+                  "manufacturer": [],
+                  "os": [],
+                  "osVersion": []
+                },
+                "destination": {
+                  "application": [],
+                  "customApp": [],
+                  "appCategory": [],
+                  "customCategory": [],
+                  "sanctionedAppsCategory": [],
+                  "country": [],
+                  "domain": [],
+                  "fqdn": [],
+                  "ip": [],
+                  "subnet": [],
+                  "ipRange": [],
+                  "globalIpRange": [
+                    {
+                      "name": "Example Global IP Range"
+                    }
+                  ],
+                  "remoteAsn": [],
+                  "containers": {
+                    "fqdnContainer": [],
+                    "ipAddressRangeContainer": []
+                  }
+                },
+                "service": {
+                  "standard": [],
+                  "custom": []
+                },
+                "action": "ALLOW",
+                "tracking": {
+                  "event": {
+                    "enabled": true
+                  },
+                  "alert": {
+                    "enabled": false,
+                    "frequency": "IMMEDIATE",
+                    "subscriptionGroup": [],
+                    "webhook": [],
+                    "mailingList": []
+                  }
+                },
+                "schedule": {
+                  "activeOn": "ALWAYS",
+                  "customTimeframePolicySchedule": null,
+                  "customRecurringPolicySchedule": null
+                },
+                "exceptions": []
+              },
+              "properties": []
+            }
+          ],
+          "sections": [
+            {
+              "section_index": 1,
+              "section_name": "Example IFW Section",
+              "section_id": "00000000-0000-0000-0000-000000000009"
+            }
+          ],
+          "audit": {
+            "publishedBy": "admin@example.com",
+            "publishedTime": "2024-01-01T00:00:00Z"
+          },
+          "revision": null,
+          "rules_in_sections": [
+            {
+              "index_in_section": 1,
+              "section_name": "Example IFW Section",
+              "rule_name": "Example IFW Rule"
+            }
+          ],
+          "sub_policies": []
+        }
+      }
+    }
+  }
+}

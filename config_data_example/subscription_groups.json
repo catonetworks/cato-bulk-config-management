@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1000007",
+    "name": "Example Subscription Group",
+    "mailing_list": [
+      {
+        "name": "Example Mailing List"
+      }
+    ],
+    "integration": [
+      {
+        "name": "Example Webhook"
+      }
+    ]
+  }
+]

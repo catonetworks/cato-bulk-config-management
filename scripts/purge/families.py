@@ -88,19 +88,24 @@ POLICY_FAMILIES = [
     PolicyFamily("site_web_proxy", "swp_rules", "siteWebProxy"),
 ]
 
-# Teardown is the EXACT REVERSE of the current create order. The authoritative
-# create order is bulk_apply.py FOLDER_SEQUENCE:
-#   0-dependencies -> 1-sites -> 2-app-connectors -> 3-groups -> 4-policies/*
-# (0-scim-users is a non-Terraform manual gate and isn't torn down here.) So the
-# purge tiers are its strict reverse, folder for folder:
-#   4-policies (18 families)      Tier 1  -- reference everything, go first
-#   3-groups                      Tier 2  -- site-scoped members
-#   2-app-connectors              Tier 3  -- app connectors + private apps
-#   1-sites                       Tier 4  -- cascade-removes ranges/if/wifi/hosts
-#   0-dependencies                Tier 5  -- account-level objects, created first
-# Each folder's own create order is reversed within its tier below. This mirror
-# MUST stay in lock-step with FOLDER_SEQUENCE: if a folder moves or a resource
-# type changes folders, move its DepType to the matching tier here too.
+# Teardown is the EXACT REVERSE of the create order in the consolidated single
+# root (cato-bulk-config-management), which applies in three dependency tiers:
+#   0-dependencies.tf  -- account-level objects (global IP ranges, custom apps,
+#                         containers, mailing lists, webhooks, subscription
+#                         groups, DHCP relay groups, allocated IPs)
+#   1-configs.tf       -- sites (socket -> vsocket -> ipsec -> interconnect),
+#                         then app connectors -> private apps -> groups
+#   2-policies.tf      -- the 18 policy families
+# (SCIM users/groups are a non-Terraform manual gate and aren't torn down here.)
+# So the purge order is its strict reverse:
+#   2-policies (18 families)      first  -- reference everything
+#   1-configs reverse             groups -> private_apps -> app_connectors ->
+#                                 all site types (interconnect/ipsec/vsocket/
+#                                 socket) -- cascade-removes ranges/if/wifi/hosts,
+#                                 and frees the public IPs IPSec sites pin
+#   0-dependencies reverse        allocated_ips ... global_ip_ranges (last)
+# This mirror MUST stay in lock-step with the root's create order: if a resource
+# moves tiers or a new type is added, move its DepType to the matching tier here.
 
 # Tier 2: groups (3-groups). Site-scoped members -> deleted before sites, and
 # 3-groups is created after 2-app-connectors -> deleted before app connectors.
@@ -118,34 +123,46 @@ APP_CONNECTOR_TYPES = [
     DepType("app_connectors", "app_connectors", list_key="connectors"),
 ]
 
-# Tier 4: sites (1-sites; cascade-removes ranges/interfaces/wifi/static hosts).
-# Export nests the array under "sites".
+# Sites (1-configs.tf; removeSite cascades ranges/interfaces/wifi/static hosts).
+# ALL site types are purged here, in the exact reverse of their create order in
+# 1-configs.tf (socket -> vsocket -> ipsec -> interconnect), i.e. interconnect
+# first, socket last. This whole tier runs BEFORE the account-dependency tier so
+# that sites release the public IPs they hold -- an IPSec site pins its
+# allocated_ip ("IP is used by IPSec site"), so the site must go before the IP.
+# Each per-type export nests its array under "sites"; removeSite deletes any
+# site type by id.
 SITE_TYPES = [
+    DepType("interconnect_sites", "interconnect_sites", list_key="sites"),
+    DepType("ipsec_sites", "ipsec_sites", list_key="sites"),
+    DepType("vsocket_sites", "vsocket_sites", list_key="sites"),
     DepType("sites", "socket_sites", list_key="sites"),
 ]
 
-# Tier 5: account-level dependency objects (everything 0-dependencies/ creates,
-# the first folder applied -> the last tier torn down). Intra-folder reverse:
-# the notification chain subscription_groups -> {mailing_lists, webhooks}
-# (integration[]) means subscription_groups (the referrers) delete first, then
-# their children. allocated IPs live here (0-dependencies), NOT with the app
-# connectors. Global IP ranges go LAST: Dynamic IP Allocation rules (among other
-# policy references) must be removed and published before their ranges can go.
-# deleteGlobalIpRangeBulk is atomic, so one surviving reference blocks all ranges.
+# Account-level dependency objects (0-dependencies.tf -- created first, so torn
+# down last). This list is the EXACT reverse of the create order in
+# 0-dependencies.tf:
+#   create: global_ip_ranges -> custom_apps -> fqdn_containers ->
+#           ip_range_containers -> mailing_lists -> webhooks ->
+#           subscription_groups -> dhcp_relay_groups -> allocated_ips
+# so teardown is allocated_ips first, global_ip_ranges last. Notes:
+#   - subscription_groups reference mailing_lists + webhooks (integration[]), so
+#     the referrer deletes before its children -- satisfied by the reverse order.
+#   - global_ip_ranges go LAST: policy references (e.g. Dynamic IP Allocation)
+#     must be gone first, and deleteGlobalIpRangeBulk is atomic (one surviving
+#     reference blocks all ranges).
+#   - allocated_ips go FIRST here, but only AFTER the sites tier above -- an
+#     IPSec site pins its allocated IP, so sites must already be gone.
+#   - `catocli export webhooks` returns a flat id+name list (the stock minimal
+#     query, not the auth-selecting one that errors on CustomHeadersAuth).
 DEP_TYPES = [
     DepType("allocated_ips", "allocated_ips"),
-    DepType("subscription_groups", "subscription_groups"),
-    DepType("mailing_lists", "mailing_lists"),
-    # webhooks: children of subscription_groups (referenced by integration[]),
-    # so they delete after subscription_groups. `catocli export webhooks` returns
-    # a flat id+name list (the stock minimal query -- NOT the richer auth-selecting
-    # query that errors on the undeployed CustomHeadersAuth type), which the engine
-    # enumerates like any other flat dep.
-    DepType("webhooks", "webhooks"),
-    DepType("custom_applications", "custom_apps"),
-    DepType("fqdn_containers", "fqdn_containers"),
-    DepType("ip_range_containers", "ip_range_containers"),
     DepType("dhcp_relay_groups", "dhcp_relay_groups"),
+    DepType("subscription_groups", "subscription_groups"),
+    DepType("webhooks", "webhooks"),
+    DepType("mailing_lists", "mailing_lists"),
+    DepType("ip_range_containers", "ip_range_containers"),
+    DepType("fqdn_containers", "fqdn_containers"),
+    DepType("custom_applications", "custom_apps"),
     DepType("global_ip_ranges", "global_ip_ranges"),
 ]
 

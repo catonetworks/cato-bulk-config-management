@@ -1,0 +1,45 @@
+{
+  "data": {
+    "policy": {
+      "siteWebProxy": {
+        "policy": {
+          "enabled": false,
+          "rules": [
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "section": {
+                  "name": ""
+                },
+                "enabled": false,
+                "fqdn": "proxy.example.com",
+                "port": 8080,
+                "id": "00000000-0000-0000-0000-000000000017",
+                "name": "Example SWP Rule",
+                "description": "Example rule"
+              },
+              "properties": []
+            }
+          ],
+          "sections": [],
+          "audit": {
+            "publishedBy": "admin@example.com",
+            "publishedTime": "2024-01-01T00:00:00Z"
+          },
+          "revision": null,
+          "policy_enabled": false,
+          "rules_in_sections": [
+            {
+              "index_in_section": 1,
+              "section_name": "",
+              "rule_name": "Example SWP Rule"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

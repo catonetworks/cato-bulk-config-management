@@ -1,0 +1,138 @@
+{
+  "data": {
+    "policy": {
+      "wanFirewall": {
+        "policy": {
+          "enabled": false,
+          "rules": [
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000020",
+                "name": "Example WF Rule",
+                "description": "Example rule",
+                "section": {
+                  "name": "Example WF Section"
+                },
+                "enabled": true,
+                "activePeriod": {
+                  "effectiveFrom": null,
+                  "expiresAt": null,
+                  "useEffectiveFrom": false,
+                  "useExpiresAt": false
+                },
+                "source": {
+                  "host": [],
+                  "site": [],
+                  "subnet": [],
+                  "ip": [],
+                  "ipRange": [],
+                  "globalIpRange": [],
+                  "networkInterface": [],
+                  "siteNetworkSubnet": [],
+                  "floatingSubnet": [],
+                  "user": [],
+                  "usersGroup": [],
+                  "group": [
+                    {
+                      "name": "Example Group"
+                    }
+                  ],
+                  "systemGroup": []
+                },
+                "connectionOrigin": "ANY",
+                "country": [],
+                "device": [],
+                "deviceOS": [],
+                "deviceAttributes": {
+                  "category": [],
+                  "type": [],
+                  "model": [],
+                  "manufacturer": [],
+                  "os": [],
+                  "osVersion": []
+                },
+                "destination": {
+                  "host": [],
+                  "site": [],
+                  "subnet": [],
+                  "ip": [],
+                  "ipRange": [],
+                  "globalIpRange": [],
+                  "networkInterface": [],
+                  "siteNetworkSubnet": [],
+                  "floatingSubnet": [],
+                  "user": [],
+                  "usersGroup": [],
+                  "group": [],
+                  "systemGroup": []
+                },
+                "application": {
+                  "application": [],
+                  "appCategory": [],
+                  "customApp": [],
+                  "customCategory": [],
+                  "sanctionedAppsCategory": [],
+                  "domain": [],
+                  "fqdn": [],
+                  "ip": [],
+                  "subnet": [],
+                  "ipRange": [],
+                  "globalIpRange": []
+                },
+                "service": {
+                  "standard": [],
+                  "custom": []
+                },
+                "action": "ALLOW",
+                "tracking": {
+                  "event": {
+                    "enabled": true
+                  },
+                  "alert": {
+                    "enabled": false,
+                    "frequency": "HOURLY",
+                    "subscriptionGroup": [],
+                    "webhook": [],
+                    "mailingList": []
+                  }
+                },
+                "schedule": {
+                  "activeOn": "ALWAYS",
+                  "customTimeframePolicySchedule": null,
+                  "customRecurringPolicySchedule": null
+                },
+                "direction": "BOTH",
+                "exceptions": []
+              },
+              "properties": []
+            }
+          ],
+          "sections": [
+            {
+              "section_index": 1,
+              "section_name": "Example WF Section",
+              "section_id": "00000000-0000-0000-0000-000000000021"
+            }
+          ],
+          "audit": {
+            "publishedBy": "admin@example.com",
+            "publishedTime": "2024-01-01T00:00:00Z"
+          },
+          "revision": null,
+          "rules_in_sections": [
+            {
+              "index_in_section": 1,
+              "section_name": "Example WF Section",
+              "rule_name": "Example WF Rule"
+            }
+          ],
+          "sub_policies": []
+        }
+      }
+    }
+  }
+}

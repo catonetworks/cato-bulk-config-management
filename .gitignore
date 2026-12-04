@@ -45,6 +45,7 @@ __pycache__/
 # example set under config_data/fixtures/ (see the !fixtures re-includes below).
 config_data*
 config_data_archive*
+!config_data_example
 # ...but DO track the committed example fixtures:
 !config_data/
 config_data/*

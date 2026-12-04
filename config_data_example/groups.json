@@ -1,0 +1,13 @@
+[
+  {
+    "id": "1000018",
+    "name": "Example Group",
+    "description": "Example group",
+    "members": [
+      {
+        "type": "SITE",
+        "name": "Example Site 1"
+      }
+    ]
+  }
+]
