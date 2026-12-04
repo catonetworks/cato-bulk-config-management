@@ -192,6 +192,12 @@ def main():
                              "policy references resolve. NOT pushed by default -- the import is "
                              "create-only, so pushing into a non-empty target fails as duplicates; "
                              "only pass against a purged/empty target.")
+    parser.add_argument("--target", action="append", default=[], metavar="ADDRESS",
+                        help="limit the plan/apply/destroy to one Terraform address (e.g. "
+                             "module.if_rules, module.sites, cato_group.this). Repeatable. "
+                             "Passed through as `terraform -target=ADDRESS`; dependencies are "
+                             "pulled in automatically via the tier gates. Omit to operate on the "
+                             "whole root.")
     args = parser.parse_args()
 
     try:
@@ -288,9 +294,16 @@ def main():
             log(f"ABORT: terraform {label} failed.")
             return 1
 
+    # -target=<addr> passthrough (repeatable). The saved-plan apply replays the
+    # plan as-is, so the targets only need to be set on the plan phase.
+    target_flags = [f"-target={t}" for t in args.target]
+    if target_flags:
+        log("scoped to: " + ", ".join(args.target))
+
     if args.mode == "plan":
         log("\n=== terraform plan ===")
-        rc = run(["terraform", "plan", "-input=false", f"-parallelism={args.parallelism}"], env).returncode
+        rc = run(["terraform", "plan", "-input=false", f"-parallelism={args.parallelism}"]
+                 + target_flags, env).returncode
         return 0 if rc == 0 else 1
 
     # apply / destroy: plan to a saved file, then apply exactly that plan (one
@@ -299,7 +312,7 @@ def main():
     destroying = args.mode == "destroy"
     plan_file = os.path.abspath(args.plan_file)
     plan_cmd = ["terraform", "plan", "-input=false", f"-parallelism={args.parallelism}",
-                f"-out={plan_file}"]
+                f"-out={plan_file}"] + target_flags
     if destroying:
         plan_cmd.insert(2, "-destroy")
     log(f"\n=== terraform plan{' -destroy' if destroying else ''} -out ===")

@@ -37,6 +37,10 @@ __pycache__/
 # bulk_apply.py saved plan files + generated clean CLI config
 .bulk_plans/
 
+# deploy_all.py generated clean CLI config + saved plan (regenerable per run)
+.deploy.tfrc
+.deploy.tfplan
+
 # catocli scim import --write-processed-file artifacts (timestamped, regenerable)
 3-scim-users/scim_data/*_processed_*.csv
 
