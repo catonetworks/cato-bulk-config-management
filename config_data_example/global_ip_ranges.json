@@ -1,8 +1,14 @@
 [
   {
+    "id": "1000002",
+    "name": "Example Global IP Range KS",
+    "description": "Kitchen-sink global IP range",
+    "ipRange": "203.0.113.128/25"
+  },
+  {
     "id": "1000001",
-    "name": "Example Global IP Range",
-    "description": "Example global IP range",
+    "name": "Example Global IP Range Min",
+    "description": "Minimal global IP range",
     "ipRange": "203.0.113.0/24"
   }
 ]

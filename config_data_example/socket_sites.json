@@ -1,9 +1,9 @@
 {
   "sites": [
     {
-      "id": "1000010",
-      "name": "Example Site 1",
-      "description": "Example branch site",
+      "id": "1000019",
+      "name": "Example Site Min",
+      "description": "Minimal branch site",
       "connection_type": "SOCKET_X1500",
       "type": "BRANCH",
       "license_id": null,
@@ -14,7 +14,7 @@
         "timezone": "America/New_York",
         "stateCode": "US-NY",
         "countryCode": "US",
-        "city": "New York",
+        "city": "New York City",
         "address": null,
         "countryName": "United States",
         "stateName": "New York"
@@ -22,12 +22,12 @@
       "native_range": {
         "subnet": "10.0.0.0/24",
         "range_name": "Native Range",
-        "interface_id": "1000011",
+        "interface_id": "1000020",
         "interface_name": "LAN",
-        "index": "INT_5",
+        "index": "LAN1",
         "dest_type": "LAN",
         "lag_min_links": null,
-        "range_id": "1000012",
+        "range_id": "1000021",
         "vlan": null,
         "mdns_reflector": false,
         "gateway": null,
@@ -46,21 +46,199 @@
       "lan_interfaces": [
         {
           "default_lan": true,
+          "network_ranges": []
+        }
+      ]
+    },
+    {
+      "id": "1000022",
+      "name": "Example Site KS",
+      "description": "Kitchen-sink branch site",
+      "connection_type": "SOCKET_X1600",
+      "type": "BRANCH",
+      "license_id": null,
+      "license_bw": null,
+      "wan_interfaces": [],
+      "wifi_ssids": [],
+      "site_location": {
+        "timezone": "America/New_York",
+        "stateCode": "US-NY",
+        "countryCode": "US",
+        "city": "Boston",
+        "address": null,
+        "countryName": "United States",
+        "stateName": "New York"
+      },
+      "native_range": {
+        "subnet": "10.1.0.0/24",
+        "range_name": "Native Range",
+        "interface_id": "1000023",
+        "interface_name": "LAN",
+        "index": "INT_5",
+        "dest_type": "LAN",
+        "lag_min_links": null,
+        "range_id": "1000024",
+        "vlan": null,
+        "mdns_reflector": false,
+        "gateway": null,
+        "range_type": "VLAN",
+        "translated_subnet": "10.1.0.0/24",
+        "internet_only": false,
+        "local_ip": "10.1.0.1",
+        "dhcp_settings": {
+          "dhcp_type": "DHCP_RANGE",
+          "ip_range": "10.1.0.100-10.1.0.200",
+          "relay_group_id": null,
+          "relay_group_name": null,
+          "dhcp_microsegmentation": null
+        }
+      },
+      "lan_interfaces": [
+        {
+          "default_lan": true,
           "network_ranges": [
             {
-              "id": "1000013",
-              "name": "Example LAN Range",
-              "subnet": "10.0.1.0/24",
-              "vlan": null,
+              "id": "1000025",
+              "name": "Example VLAN Range",
+              "subnet": "10.1.1.0/24",
+              "vlan": 101,
               "mdns_reflector": false,
-              "gateway": "10.0.1.1",
-              "range_type": "Routed",
-              "translated_subnet": "10.0.1.0/24",
+              "gateway": null,
+              "range_type": "VLAN",
+              "translated_subnet": "10.1.1.0/24",
               "internet_only": false,
+              "local_ip": "10.1.1.1",
+              "interface_index": "LAN1",
+              "dhcp_settings": {
+                "dhcp_type": "ACCOUNT_DEFAULT",
+                "ip_range": null,
+                "relay_group_id": null,
+                "relay_group_name": null,
+                "dhcp_microsegmentation": null
+              }
+            },
+            {
+              "id": "1000026",
+              "name": "Example Routed Range",
+              "subnet": "10.1.2.0/24",
+              "vlan": null,
+              "gateway": "10.1.0.2",
+              "range_type": "Routed",
+              "translated_subnet": "10.1.2.0/24",
+              "internet_only": true,
               "local_ip": null,
               "interface_index": "LAN1",
               "dhcp_settings": {
-                "dhcp_type": "DHCP_DISABLED",
+                "dhcp_type": null,
+                "ip_range": null,
+                "relay_group_id": null,
+                "relay_group_name": null,
+                "dhcp_microsegmentation": null
+              }
+            },
+            {
+              "id": "1000027",
+              "name": "Example Direct Range",
+              "subnet": "10.1.3.0/24",
+              "vlan": null,
+              "gateway": null,
+              "mdns_reflector": false,
+              "range_type": "Direct",
+              "translated_subnet": "10.1.3.0/24",
+              "internet_only": false,
+              "local_ip": "10.1.3.1",
+              "interface_index": "LAN1",
+              "dhcp_settings": {
+                "dhcp_type": null,
+                "ip_range": null,
+                "relay_group_id": null,
+                "relay_group_name": null,
+                "dhcp_microsegmentation": null
+              }
+            }
+          ]
+        },
+        {
+          "default_lan": false,
+          "name": "LAN 2",
+          "index": "INT_6",
+          "dest_type": "LAN",
+          "id": null,
+          "network_ranges": [
+            {
+              "id": "1000028",
+              "name": "LAN2 Native Range",
+              "subnet": "10.1.4.0/24",
+              "vlan": null,
+              "gateway": null,
+              "mdns_reflector": false,
+              "range_type": "Direct",
+              "translated_subnet": "10.1.4.0/24",
+              "internet_only": false,
+              "local_ip": "10.1.4.1",
+              "interface_index": "INT_6",
+              "dhcp_settings": {
+                "dhcp_type": null,
+                "ip_range": null,
+                "relay_group_id": null,
+                "relay_group_name": null,
+                "dhcp_microsegmentation": null
+              },
+              "native_range": true
+            },
+            {
+              "id": "1000029",
+              "name": "Example VLAN Range 2",
+              "subnet": "10.1.5.0/24",
+              "vlan": 102,
+              "mdns_reflector": false,
+              "gateway": null,
+              "range_type": "VLAN",
+              "translated_subnet": "10.1.5.0/24",
+              "internet_only": false,
+              "local_ip": "10.1.5.1",
+              "interface_index": "INT_6",
+              "dhcp_settings": {
+                "dhcp_type": "ACCOUNT_DEFAULT",
+                "ip_range": null,
+                "relay_group_id": null,
+                "relay_group_name": null,
+                "dhcp_microsegmentation": null
+              }
+            },
+            {
+              "id": "1000030",
+              "name": "Example Routed Range 2",
+              "subnet": "10.1.6.0/24",
+              "vlan": null,
+              "gateway": "10.1.4.2",
+              "range_type": "Routed",
+              "translated_subnet": "10.1.6.0/24",
+              "internet_only": true,
+              "local_ip": null,
+              "interface_index": "INT_6",
+              "dhcp_settings": {
+                "dhcp_type": null,
+                "ip_range": null,
+                "relay_group_id": null,
+                "relay_group_name": null,
+                "dhcp_microsegmentation": null
+              }
+            },
+            {
+              "id": "1000031",
+              "name": "Example Direct Range 2",
+              "subnet": "10.1.7.0/24",
+              "vlan": null,
+              "gateway": null,
+              "mdns_reflector": false,
+              "range_type": "Direct",
+              "translated_subnet": "10.1.7.0/24",
+              "internet_only": false,
+              "local_ip": "10.1.7.1",
+              "interface_index": "INT_6",
+              "dhcp_settings": {
+                "dhcp_type": null,
                 "ip_range": null,
                 "relay_group_id": null,
                 "relay_group_name": null,

@@ -1,10 +1,18 @@
 [
   {
-    "id": "1000014",
-    "site_id": "1000015",
-    "site_name": "Example Site 1",
-    "name": "Example Host",
-    "ip": "10.0.0.50",
+    "id": "1000034",
+    "site_id": "1000035",
+    "site_name": "Example Site KS",
+    "name": "Example Host KS",
+    "ip": "10.1.0.101",
     "mac_address": "00:00:5E:00:53:01"
+  },
+  {
+    "id": "1000032",
+    "site_id": "1000033",
+    "site_name": "Example Site KS",
+    "name": "Example Host Min",
+    "ip": "10.1.0.102",
+    "mac_address": null
   }
 ]

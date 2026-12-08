@@ -1,8 +1,60 @@
 [
   {
-    "id": "1000002",
-    "name": "Example Custom Application",
-    "description": "Example custom application",
+    "id": "1000004",
+    "name": "Example Custom App KS",
+    "description": "Kitchen-sink custom application",
+    "category": [],
+    "criteria": [
+      {
+        "protocol": "TCP",
+        "port": [
+          "80",
+          "443"
+        ],
+        "portRange": [
+          {
+            "from": "8000",
+            "to": "8100"
+          }
+        ],
+        "destination": {
+          "domain": [
+            "app.example.com",
+            "api.example.com"
+          ],
+          "fqdn": [
+            "www.example.com"
+          ],
+          "destinationIp": {
+            "ip": [
+              "192.0.2.10"
+            ],
+            "ipRange": [],
+            "subnet": [
+              "198.51.100.0/24"
+            ]
+          }
+        }
+      },
+      {
+        "protocol": "UDP",
+        "port": [
+          "53"
+        ],
+        "portRange": [],
+        "destination": {
+          "domain": [],
+          "fqdn": [
+            "dns.example.com"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "1000003",
+    "name": "Example Custom App Min",
+    "description": "Minimal custom application",
     "category": [],
     "criteria": [
       {
@@ -15,12 +67,7 @@
           "domain": [
             "app.example.com"
           ],
-          "fqdn": [],
-          "destinationIp": {
-            "ip": [],
-            "ipRange": [],
-            "subnet": []
-          }
+          "fqdn": []
         }
       }
     ]

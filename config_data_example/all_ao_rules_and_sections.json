@@ -12,9 +12,39 @@
               },
               "properties": [],
               "rule": {
-                "id": "00000000-0000-0000-0000-000000000002",
-                "name": "Example AO Rule",
-                "description": "Example rule",
+                "id": "00000000-0000-0000-0000-000000000003",
+                "name": "Example AO Rule Min",
+                "description": "Minimal example rule",
+                "section": {
+                  "name": ""
+                },
+                "enabled": true,
+                "source": {
+                  "user": [],
+                  "usersGroup": []
+                },
+                "platform": [],
+                "devicePostureProfile": [],
+                "action": "ENFORCE",
+                "allowUserBypass": true,
+                "bypassDuration": {
+                  "time": 15,
+                  "unit": "MINUTES"
+                },
+                "allowFailOpen": true,
+                "antiTamperMode": "OFF"
+              }
+            },
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "properties": [],
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000004",
+                "name": "Example AO Rule KS",
+                "description": "Kitchen-sink example rule",
                 "section": {
                   "name": ""
                 },
@@ -47,7 +77,12 @@
             {
               "index_in_section": 1,
               "section_name": "",
-              "rule_name": "Example AO Rule"
+              "rule_name": "Example AO Rule Min"
+            },
+            {
+              "index_in_section": 2,
+              "section_name": "",
+              "rule_name": "Example AO Rule KS"
             }
           ]
         }

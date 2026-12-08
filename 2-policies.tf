@@ -3,15 +3,26 @@
 # Each module reads its rules from config_data and depends on configs_ready.
 # -------------------------------------------------------------------------
 
+# WAN-network / remote-port-forward / allocated-ips read through dedicated path
+# vars so an allocated-IP-remapped staging copy can be injected per target. When
+# those vars are null (the default) the paths FOLLOW config_data_dir, exactly like
+# every other file -- so `-var config_data_dir=<dir>` (and --config-dir) redirects
+# them too.
+locals {
+  rpf_rules_json_file_path     = coalesce(var.rpf_rules_json_file_path, "${var.config_data_dir}/all_rpf_rules_and_sections.json")
+  wnw_rules_json_file_path     = coalesce(var.wnw_rules_json_file_path, "${var.config_data_dir}/all_wnw_rules_and_sections.json")
+  allocated_ips_json_file_path = coalesce(var.allocated_ips_json_file_path, "${var.config_data_dir}/allocated_ips.json")
+}
+
 # -------------------------------------------------------------------------
 # Always-On — bulk module (catonetworks/bulk-ao-rules/cato)
 # -------------------------------------------------------------------------
 module "ao_rules" {
   depends_on = [terraform_data.configs_ready]
   # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
-  # source  = "catonetworks/bulk-ao-rules/cato"
-  # version    = ">= 0.0.2"
-  source = "../terraform-cato-bulk-ao-rules"
+  source  = "catonetworks/bulk-ao-rules/cato"
+  version = "0.0.3"
+  # source = "../terraform-cato-bulk-ao-rules"
 
   ao_rules_json_file_path = "${var.config_data_dir}/all_ao_rules_and_sections.json"
 
@@ -26,9 +37,9 @@ module "ao_rules" {
 module "amfh_rules" {
   depends_on = [terraform_data.configs_ready]
   # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
-  # source  = "catonetworks/bulk-amfh-rules/cato"
-  # version    = ">= 0.0.3"
-  source = "../terraform-cato-bulk-amfh-rules"
+  source  = "catonetworks/bulk-amfh-rules/cato"
+  version = "0.0.3"
+  # source = "../terraform-cato-bulk-amfh-rules"
 
   amfh_rules_json_file_path = "${var.config_data_dir}/all_amfh_rules_and_sections.json"
 
@@ -43,9 +54,9 @@ module "amfh_rules" {
 module "atr_rules" {
   depends_on = [terraform_data.configs_ready]
   # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
-  # source  = "catonetworks/bulk-atr-rules/cato"
-  # version    = ">= 0.0.3"
-  source = "../terraform-cato-bulk-atr-rules"
+  source  = "catonetworks/bulk-atr-rules/cato"
+  version = "0.0.3"
+  # source = "../terraform-cato-bulk-atr-rules"
 
   atr_rules_json_file_path = "${var.config_data_dir}/all_atr_rules_and_sections.json"
 
@@ -60,9 +71,9 @@ module "atr_rules" {
 module "apc_rules" {
   depends_on = [terraform_data.configs_ready]
   # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
-  # source  = "catonetworks/bulk-app-control-rules/cato"
-  # version    = ">= 0.0.4"
-  source = "../terraform-cato-bulk-app-control-rules"
+  source  = "catonetworks/bulk-app-control-rules/cato"
+  version = "0.0.5"
+  # source = "../terraform-cato-bulk-app-control-rules"
 
   apc_rules_json_file_path = "${var.config_data_dir}/all_apc_rules_and_sections.json"
   # Carry the source policy's on/off state across (null = leave unmanaged).
@@ -79,9 +90,9 @@ module "apc_rules" {
 module "cc_rules" {
   depends_on = [terraform_data.configs_ready]
   # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
-  # source  = "catonetworks/bulk-cc-rules/cato"
-  # version    = ">= 0.0.3"
-  source = "../terraform-cato-bulk-cc-rules"
+  source  = "catonetworks/bulk-cc-rules/cato"
+  version = "0.0.3"
+  # source = "../terraform-cato-bulk-cc-rules"
 
   cc_rules_json_file_path = "${var.config_data_dir}/all_cc_rules_and_sections.json"
 
@@ -96,9 +107,9 @@ module "cc_rules" {
 module "dia_rules" {
   depends_on = [terraform_data.configs_ready]
   # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
-  # source  = "catonetworks/bulk-dia-rules/cato"
-  # version    = ">= 0.0.3"
-  source = "../terraform-cato-bulk-dia-rules"
+  source  = "catonetworks/bulk-dia-rules/cato"
+  version = "0.0.3"
+  # source = "../terraform-cato-bulk-dia-rules"
 
   dia_rules_json_file_path = "${var.config_data_dir}/all_dia_rules_and_sections.json"
 
@@ -112,8 +123,10 @@ module "dia_rules" {
 # -------------------------------------------------------------------------
 module "if_rules" {
   depends_on = [terraform_data.configs_ready]
-  source     = "catonetworks/bulk-if-rules/cato"
-  version    = ">= 0.0.12"
+  # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
+  source  = "catonetworks/bulk-if-rules/cato"
+  version = "0.0.13"
+  # source = "../terraform-cato-bulk-if-rules"
 
   ifw_rules_json_file_path = "${var.config_data_dir}/all_ifw_rules_and_sections.json"
 }
@@ -134,9 +147,9 @@ module "if_rules" {
 module "lan_fw_rules" {
   depends_on = [terraform_data.configs_ready]
   # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
-  # source  = "catonetworks/bulk-lan-fw-rules/cato"
-  # version    = ">= 0.0.2"
-  source = "../terraform-cato-bulk-lan-fw-rules"
+  source  = "catonetworks/bulk-lan-fw-rules/cato"
+  version = "0.0.3"
+  # source = "../terraform-cato-bulk-lan-fw-rules"
 
   lan_fw_rules_json_file_path = "${var.config_data_dir}/all_lan_fw_rules_and_sections.json"
   allow_empty_policy          = true
@@ -163,9 +176,9 @@ module "pa_rules" {
   # (the 17 others wire cato_<fam>_rule depends_on cato_<fam>_section internally).
   depends_on = [terraform_data.configs_ready, cato_private_access_section.this]
   # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
-  # source  = "catonetworks/bulk-private-access/cato"
-  # version    = ">= 0.0.2"
-  source = "../terraform-cato-bulk-private-access"
+  source  = "catonetworks/bulk-private-access/cato"
+  version = "0.0.3"
+  # source = "../terraform-cato-bulk-private-access"
 
   pa_rules_json_file_path = "${var.config_data_dir}/all_pa_rules_and_sections.json"
 
@@ -197,13 +210,13 @@ resource "cato_private_access_section" "this" {
 module "rpf_rules" {
   depends_on = [terraform_data.configs_ready]
   # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
-  # source  = "catonetworks/bulk-rpf-rules/cato"
-  # version    = ">= 0.0.5"
-  source = "../terraform-cato-bulk-rpf-rules"
+  source  = "catonetworks/bulk-rpf-rules/cato"
+  version = "0.0.6"
+  # source = "../terraform-cato-bulk-rpf-rules"
 
-  rpf_rules_json_file_path = var.rpf_rules_json_file_path
+  rpf_rules_json_file_path = local.rpf_rules_json_file_path
 
-  policy_enabled      = try(one(values(jsondecode(file(var.rpf_rules_json_file_path)).data.policy)).policy.enabled, null)
+  policy_enabled      = try(one(values(jsondecode(file(local.rpf_rules_json_file_path)).data.policy)).policy.enabled, null)
   allow_empty_policy  = true
   allocated_ip_id_map = local.rpf_allocated_ip_id_map
 }
@@ -212,7 +225,7 @@ module "rpf_rules" {
 # Remote Port Forward Allocated-IP Resolution — parsing config_data into a local + for_each (native resources; no bulk module for this type)
 # -------------------------------------------------------------------------
 locals {
-  rpf_allocated_ips_source = jsondecode(file(var.allocated_ips_json_file_path))
+  rpf_allocated_ips_source = jsondecode(file(local.allocated_ips_json_file_path))
 
   rpf_alloc_identity_by_name = {
     for a in local.rpf_allocated_ips_source :
@@ -223,7 +236,7 @@ locals {
   }
 
   # Distinct external-IP display names actually referenced by the RPF rules.
-  rpf_rules_doc = jsondecode(file(var.rpf_rules_json_file_path))
+  rpf_rules_doc = jsondecode(file(local.rpf_rules_json_file_path))
   rpf_referenced_alloc_names = toset(compact([
     for rw in try(local.rpf_rules_doc.data.policy.remotePortFwd.policy.rules, []) :
     try(rw.rule.externalIp.name, "")
@@ -272,9 +285,9 @@ locals {
 module "ssia_rules" {
   depends_on = [terraform_data.configs_ready]
   # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
-  # source  = "catonetworks/bulk-ssia-rules/cato"
-  # version    = ">= 0.0.3"
-  source = "../terraform-cato-bulk-ssia-rules"
+  source  = "catonetworks/bulk-ssia-rules/cato"
+  version = "0.0.3"
+  # source = "../terraform-cato-bulk-ssia-rules"
 
   ssia_rules_json_file_path = "${var.config_data_dir}/all_ssia_rules_and_sections.json"
 
@@ -289,9 +302,9 @@ module "ssia_rules" {
 module "swp_rules" {
   depends_on = [terraform_data.configs_ready]
   # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
-  # source  = "catonetworks/bulk-swp-rules/cato"
-  # version    = ">= 0.0.3"
-  source = "../terraform-cato-bulk-swp-rules"
+  source  = "catonetworks/bulk-swp-rules/cato"
+  version = "0.0.3"
+  # source = "../terraform-cato-bulk-swp-rules"
 
   swp_rules_json_file_path = "${var.config_data_dir}/all_swp_rules_and_sections.json"
 
@@ -306,9 +319,9 @@ module "swp_rules" {
 module "sb_rules" {
   depends_on = [terraform_data.configs_ready]
   # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
-  # source  = "catonetworks/bulk-sb-rules/cato"
-  # version    = ">= 0.0.3"
-  source = "../terraform-cato-bulk-sb-rules"
+  source  = "catonetworks/bulk-sb-rules/cato"
+  version = "0.0.3"
+  # source = "../terraform-cato-bulk-sb-rules"
 
   sb_rules_json_file_path = "${var.config_data_dir}/all_sb_rules_and_sections.json"
 
@@ -323,9 +336,9 @@ module "sb_rules" {
 module "st_rules" {
   depends_on = [terraform_data.configs_ready]
   # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
-  # source  = "catonetworks/bulk-st-rules/cato"
-  # version    = ">= 0.0.3"
-  source = "../terraform-cato-bulk-st-rules"
+  source  = "catonetworks/bulk-st-rules/cato"
+  version = "0.0.3"
+  # source = "../terraform-cato-bulk-st-rules"
 
   st_rules_json_file_path = "${var.config_data_dir}/all_st_rules_and_sections.json"
 
@@ -340,9 +353,9 @@ module "st_rules" {
 module "ts_rules" {
   depends_on = [terraform_data.configs_ready]
   # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
-  # source  = "catonetworks/bulk-ts-rules/cato"
-  # version    = ">= 0.0.3"
-  source = "../terraform-cato-bulk-ts-rules"
+  source  = "catonetworks/bulk-ts-rules/cato"
+  version = "0.0.3"
+  # source = "../terraform-cato-bulk-ts-rules"
 
   ts_rules_json_file_path = "${var.config_data_dir}/all_ts_rules_and_sections.json"
 
@@ -359,9 +372,9 @@ module "ts_rules" {
 module "tls_rules" {
   depends_on = [terraform_data.configs_ready]
   # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
-  # source  = "catonetworks/bulk-tls-rules/cato"
-  # version    = ">= 0.0.3"
-  source = "../terraform-cato-bulk-tls-rules"
+  source  = "catonetworks/bulk-tls-rules/cato"
+  version = "0.0.5"
+  # source = "../terraform-cato-bulk-tls-rules"
 
   tls_rules_json_file_path = "${var.config_data_dir}/all_tls_rules_and_sections.json"
   allow_empty_policy       = true
@@ -382,8 +395,10 @@ module "tls_rules" {
 # -------------------------------------------------------------------------
 module "wf_rules" {
   depends_on = [terraform_data.configs_ready]
-  source     = "catonetworks/bulk-wf-rules/cato"
-  version    = ">= 0.0.13"
+  # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
+  source  = "catonetworks/bulk-wf-rules/cato"
+  version = "0.0.14"
+  # source = "../terraform-cato-bulk-wf-rules"
 
   wf_rules_json_file_path = "${var.config_data_dir}/all_wf_rules_and_sections.json"
   allow_empty_policy      = true
@@ -405,13 +420,13 @@ module "wf_rules" {
 module "wnw_rules" {
   depends_on = [terraform_data.configs_ready]
   # TEMP (local-clone test until modules stabilize); restore the 2 lines below to publish:
-  # source  = "catonetworks/bulk-wnw-rules/cato"
-  # version    = ">= 0.0.3"
-  source = "../terraform-cato-bulk-wnw-rules"
+  source  = "catonetworks/bulk-wnw-rules/cato"
+  version = "0.0.5"
+  # source = "../terraform-cato-bulk-wnw-rules"
 
-  wnw_rules_json_file_path = var.wnw_rules_json_file_path
+  wnw_rules_json_file_path = local.wnw_rules_json_file_path
 
-  policy_enabled      = try(one(values(jsondecode(file(var.wnw_rules_json_file_path)).data.policy)).policy.enabled, null)
+  policy_enabled      = try(one(values(jsondecode(file(local.wnw_rules_json_file_path)).data.policy)).policy.enabled, null)
   allow_empty_policy  = true
   allocated_ip_id_map = local.wnw_allocated_ip_id_map
 }
@@ -420,7 +435,7 @@ module "wnw_rules" {
 # WAN Network Allocated-IP Resolution — parsing config_data into a local + for_each (native resources; no bulk module for this type)
 # -------------------------------------------------------------------------
 locals {
-  wnw_allocated_ips_source = jsondecode(file(var.allocated_ips_json_file_path))
+  wnw_allocated_ips_source = jsondecode(file(local.allocated_ips_json_file_path))
 
   wnw_alloc_identity_by_name = {
     for a in local.wnw_allocated_ips_source :
@@ -431,7 +446,7 @@ locals {
   }
 
   # Distinct allocation display names referenced across all NAT rules.
-  wnw_rules_doc = jsondecode(file(var.wnw_rules_json_file_path))
+  wnw_rules_doc = jsondecode(file(local.wnw_rules_json_file_path))
   wnw_referenced_alloc_names = toset(flatten([
     for rw in try(local.wnw_rules_doc.data.policy.wanNetwork.policy.rules, []) : [
       for ip in try(rw.rule.configuration.allocationIp, []) : try(ip.name, "")

@@ -12,13 +12,17 @@
               },
               "properties": [],
               "rule": {
-                "id": "00000000-0000-0000-0000-000000000012",
-                "name": "Example PA Rule",
-                "description": "Example rule",
+                "id": "00000000-0000-0000-0000-000000000020",
+                "name": "Example PA Rule Min",
+                "description": "Minimal example rule",
                 "enabled": true,
                 "source": {
                   "user": [],
-                  "usersGroup": [],
+                  "usersGroup": [
+                    {
+                      "name": "All Users"
+                    }
+                  ],
                   "systemGroup": []
                 },
                 "platform": [],
@@ -26,7 +30,7 @@
                 "applications": {
                   "application": [
                     {
-                      "name": "Example Private Application"
+                      "name": "Example Private Application Min"
                     }
                   ]
                 },
@@ -65,6 +69,87 @@
                   "expiresAt": null
                 }
               }
+            },
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "properties": [],
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000021",
+                "name": "Example PA Rule KS",
+                "description": "Kitchen-sink example rule",
+                "enabled": true,
+                "source": {
+                  "user": [],
+                  "usersGroup": [
+                    {
+                      "name": "All Users"
+                    }
+                  ],
+                  "systemGroup": [
+                    {
+                      "name": "All Users"
+                    }
+                  ]
+                },
+                "platform": [],
+                "country": [],
+                "applications": {
+                  "application": [
+                    {
+                      "name": "Example Private Application KS"
+                    }
+                  ]
+                },
+                "connectionsOriginList": [],
+                "action": {
+                  "action": "ALLOW"
+                },
+                "tracking": {
+                  "event": {
+                    "enabled": true
+                  },
+                  "alert": {
+                    "enabled": true,
+                    "frequency": "HOURLY",
+                    "subscriptionGroup": [
+                      {
+                        "name": "Example Subscription Group KS"
+                      }
+                    ],
+                    "webhook": [
+                      {
+                        "name": "Example Webhook KS"
+                      }
+                    ],
+                    "mailingList": [
+                      {
+                        "name": "Example Mailing List KS"
+                      }
+                    ]
+                  }
+                },
+                "device": [],
+                "userAttributes": {
+                  "riskScore": {
+                    "category": "ANY",
+                    "operator": "GTE"
+                  }
+                },
+                "schedule": {
+                  "activeOn": "ALWAYS",
+                  "customTimeframe": null,
+                  "customRecurring": null
+                },
+                "activePeriod": {
+                  "useEffectiveFrom": false,
+                  "effectiveFrom": null,
+                  "useExpiresAt": false,
+                  "expiresAt": null
+                }
+              }
             }
           ],
           "sections": [],
@@ -77,7 +162,11 @@
           "rules_in_policy": [
             {
               "index_in_policy": 1,
-              "rule_name": "Example PA Rule"
+              "rule_name": "Example PA Rule Min"
+            },
+            {
+              "index_in_policy": 2,
+              "rule_name": "Example PA Rule KS"
             }
           ]
         }

@@ -63,7 +63,13 @@ resource "cato_custom_application" "this" {
       destination = try(c.destination, null) == null ? null : {
         domain = try(c.destination.domain, [])
         fqdn   = try(c.destination.fqdn, [])
-        destination_ip = try(c.destination.destinationIp, null) == null ? null : {
+        # Omit destination_ip when it has no addresses/subnets/ranges -- the provider
+        # rejects an empty destination_ip, and exports may include an all-empty block.
+        destination_ip = length(concat(
+          try(c.destination.destinationIp.ip, []),
+          try(c.destination.destinationIp.subnet, []),
+          try(c.destination.destinationIp.ipRange, []),
+          )) == 0 ? null : {
           ip       = try(c.destination.destinationIp.ip, [])
           subnet   = try(c.destination.destinationIp.subnet, [])
           ip_range = [for r in try(c.destination.destinationIp.ipRange, []) : { from = r.from, to = r.to }]
@@ -78,10 +84,37 @@ resource "cato_custom_application" "this" {
 # -------------------------------------------------------------------------
 locals {
   fqdn_containers = jsondecode(file("${var.config_data_dir}/fqdn_containers.json"))
+
+  # Cross-tenant: resolve URL-sync notification destinations by NAME when a name
+  # is present (exported ids are source-tenant-specific and invalid on the target;
+  # the container API resolves these refs by name). INLINE containers have no sync.
+  fqdn_container_sync = {
+    for c in local.fqdn_containers : c.name => (
+      try(c.sync_data, null) == null ? null : {
+        url           = c.sync_data.url
+        time_interval = c.sync_data.time_interval
+        time_unit     = c.sync_data.time_unit
+        notifications = {
+          mailing_list       = [for r in try(c.sync_data.notifications.mailing_list, []) : try(r.name, "") != "" ? { id = null, name = r.name } : { id = try(r.id, null), name = null }]
+          subscription_group = [for r in try(c.sync_data.notifications.subscription_group, []) : try(r.name, "") != "" ? { id = null, name = r.name } : { id = try(r.id, null), name = null }]
+          webhook            = [for r in try(c.sync_data.notifications.webhook, []) : try(r.name, "") != "" ? { id = null, name = r.name } : { id = try(r.id, null), name = null }]
+        }
+      }
+    )
+  }
 }
 
 resource "cato_fqdn_container" "this" {
   for_each = { for c in local.fqdn_containers : c.name => c }
+
+  # URL-synced containers resolve notification destinations by name at create
+  # time, so every notification target must exist first.
+  depends_on = [
+    cato_mailing_list.this,
+    cato_subscription_group.this,
+    cato_webhook.root,
+    cato_webhook.related,
+  ]
 
   name        = each.value.name
   mode        = each.value.mode
@@ -89,7 +122,7 @@ resource "cato_fqdn_container" "this" {
 
   values    = each.value.mode == "INLINE" ? try(each.value.values, []) : null
   file_type = try(each.value.file_type, null)
-  sync_data = try(each.value.sync_data, null)
+  sync_data = local.fqdn_container_sync[each.key]
 }
 
 # -------------------------------------------------------------------------
@@ -97,10 +130,37 @@ resource "cato_fqdn_container" "this" {
 # -------------------------------------------------------------------------
 locals {
   ip_range_containers = jsondecode(file("${var.config_data_dir}/ip_range_containers.json"))
+
+  # Cross-tenant: resolve URL-sync notification destinations by NAME when a name
+  # is present (exported ids are source-tenant-specific and invalid on the target;
+  # the container API resolves these refs by name). INLINE containers have no sync.
+  ip_range_container_sync = {
+    for c in local.ip_range_containers : c.name => (
+      try(c.sync_data, null) == null ? null : {
+        url           = c.sync_data.url
+        time_interval = c.sync_data.time_interval
+        time_unit     = c.sync_data.time_unit
+        notifications = {
+          mailing_list       = [for r in try(c.sync_data.notifications.mailing_list, []) : try(r.name, "") != "" ? { id = null, name = r.name } : { id = try(r.id, null), name = null }]
+          subscription_group = [for r in try(c.sync_data.notifications.subscription_group, []) : try(r.name, "") != "" ? { id = null, name = r.name } : { id = try(r.id, null), name = null }]
+          webhook            = [for r in try(c.sync_data.notifications.webhook, []) : try(r.name, "") != "" ? { id = null, name = r.name } : { id = try(r.id, null), name = null }]
+        }
+      }
+    )
+  }
 }
 
 resource "cato_ip_address_range_container" "this" {
   for_each = { for c in local.ip_range_containers : c.name => c }
+
+  # URL-synced containers resolve notification destinations by name at create
+  # time, so every notification target must exist first.
+  depends_on = [
+    cato_mailing_list.this,
+    cato_subscription_group.this,
+    cato_webhook.root,
+    cato_webhook.related,
+  ]
 
   name        = each.value.name
   mode        = each.value.mode
@@ -110,7 +170,7 @@ resource "cato_ip_address_range_container" "this" {
     for v in try(each.value.values, []) : { from = v.from, to = v.to }
   ] : null
   file_type = try(each.value.file_type, null)
-  sync_data = try(each.value.sync_data, null)
+  sync_data = local.ip_range_container_sync[each.key]
 }
 
 # -------------------------------------------------------------------------
@@ -128,8 +188,14 @@ resource "cato_mailing_list" "this" {
 
   name    = each.value.name
   address = length(try(each.value.address, [])) > 0 ? each.value.address : null
+  # The createMailingList API requires administrators by ID (admin-by-name is
+  # rejected), and the admin display name is server-computed (the API returns it
+  # empty). Reference admins by id ONLY and leave name computed -- supplying both
+  # pins a name the API will not echo, which Terraform rejects as an inconsistent
+  # result after apply. Admin ids are tenant-specific, so the exported id must be
+  # the TARGET account's admin id (see scripts/scim_sync.py / admin provisioning).
   admin = length(try(each.value.admin, [])) > 0 ? [
-    for a in each.value.admin : { id = a.id, name = try(a.name, null) }
+    for a in each.value.admin : { id = a.id, name = null }
   ] : null
 }
 

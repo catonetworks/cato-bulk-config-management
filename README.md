@@ -104,6 +104,21 @@ use. An explicit `token`/`account_id` always overrides a profile.
 > catocli configure use <name>              # select the active profile
 > ```
 
+### Export your tenant config
+
+Export the live tenant into `config_data/` (the directory this root reads by default):
+
+```bash
+# export help menu
+catocli export -h
+
+# Export all with default settings
+catocli export all
+
+# Exporting all, overriding settings
+catocli export all --no-account-suffix --output-directory config_data
+```
+
 ---
 
 ## Deploy
@@ -118,7 +133,12 @@ one Terraform root — one state, one apply.
 # Plain Terraform
 terraform init
 terraform plan
-terraform apply
+
+# Applying with auth set with env vars and default directory of config_data
+terraform apply --auto-approve -parallelism=1
+
+# Override auth by specifying cli profile name and overriding the config directory 
+terraform apply --auto-approve -parallelism=1 -var cato_profile=your_cli_profile_here -var config_data_dir=config_data
 
 # Or the script
 python3 scripts/deploy_all.py --profile <profile>               # plan (default)
@@ -225,9 +245,13 @@ python3 scripts/deploy_all.py --profile <profile> --mode destroy --target module
 Use `catocli` to export live config into `config_data/` — one type or everything:
 
 ```bash
-catocli export all        # every type at once, into config_data/
-catocli export <type>     # a single type (run `catocli export --help` to list types)
+catocli export all --no-account-suffix   # every type at once, into config_data/
+catocli export <type>                     # a single type (run `catocli export --help` to list types)
 ```
+
+> Use `--no-account-suffix` so the files are named exactly what Terraform reads
+> (e.g. `all_ifw_rules_and_sections.json`); without it `export all` appends the
+> account id to each filename and the `file()` reads won't find them.
 
 Commit the exported JSON to keep a versioned, restorable backup of the tenant,
 and replay it into another tenant to replicate the configuration.

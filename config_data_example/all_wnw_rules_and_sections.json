@@ -11,9 +11,9 @@
                 "updatedTime": "2024-01-01T00:00:00Z"
               },
               "rule": {
-                "id": "00000000-0000-0000-0000-000000000022",
-                "name": "Example WNW Rule",
-                "description": "Example rule",
+                "id": "00000000-0000-0000-0000-000000000039",
+                "name": "Example WNW Rule Min",
+                "description": "Minimal example rule",
                 "section": {
                   "name": "Example WNW Section"
                 },
@@ -23,11 +23,7 @@
                 "source": {
                   "floatingSubnet": [],
                   "globalIpRange": [],
-                  "group": [
-                    {
-                      "name": "Example Group"
-                    }
-                  ],
+                  "group": [],
                   "host": [],
                   "ip": [],
                   "ipRange": [],
@@ -89,13 +85,137 @@
                 "exceptions": []
               },
               "properties": []
+            },
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000040",
+                "name": "Example WNW Rule KS",
+                "description": "Kitchen-sink example rule",
+                "section": {
+                  "name": "Example WNW Section"
+                },
+                "enabled": true,
+                "ruleType": "INTERNET",
+                "routeType": "NONE",
+                "source": {
+                  "floatingSubnet": [],
+                  "globalIpRange": [
+                    {
+                      "name": "Example Global IP Range KS"
+                    }
+                  ],
+                  "group": [
+                    {
+                      "name": "Example Group KS"
+                    }
+                  ],
+                  "host": [
+                    {
+                      "name": "Example Host KS"
+                    }
+                  ],
+                  "ip": [],
+                  "ipRange": [],
+                  "networkInterface": [],
+                  "site": [],
+                  "siteNetworkSubnet": [],
+                  "subnet": [],
+                  "systemGroup": [
+                    {
+                      "name": "All Users"
+                    }
+                  ],
+                  "user": [],
+                  "usersGroup": []
+                },
+                "destination": {
+                  "floatingSubnet": [],
+                  "globalIpRange": [
+                    {
+                      "name": "Example Global IP Range KS"
+                    }
+                  ],
+                  "group": [
+                    {
+                      "name": "Example Group KS"
+                    }
+                  ],
+                  "host": [
+                    {
+                      "name": "Example Host KS"
+                    }
+                  ],
+                  "ip": [],
+                  "ipRange": [],
+                  "networkInterface": [],
+                  "site": [],
+                  "siteNetworkSubnet": [],
+                  "subnet": [],
+                  "systemGroup": [],
+                  "user": [],
+                  "usersGroup": []
+                },
+                "application": {
+                  "appCategory": [
+                    {
+                      "name": "Uncategorized"
+                    }
+                  ],
+                  "application": [],
+                  "customApp": [
+                    {
+                      "name": "Example Custom App KS"
+                    }
+                  ],
+                  "customCategory": [],
+                  "customService": [],
+                  "customServiceIp": [],
+                  "domain": [],
+                  "fqdn": [],
+                  "service": [
+                    {
+                      "name": "HTTP(S)"
+                    },
+                    {
+                      "name": "DNS over TLS"
+                    }
+                  ]
+                },
+                "configuration": {
+                  "activeTcpAcceleration": true,
+                  "allocationIp": [],
+                  "backhaulingSite": [],
+                  "packetLossMitigation": false,
+                  "popLocation": [],
+                  "preserveSourcePort": false,
+                  "primaryTransport": {
+                    "primaryInterfaceRole": "AUTOMATIC",
+                    "secondaryInterfaceRole": "NONE",
+                    "transportType": "WAN"
+                  },
+                  "secondaryTransport": {
+                    "primaryInterfaceRole": "AUTOMATIC",
+                    "secondaryInterfaceRole": "NONE",
+                    "transportType": "NONE"
+                  }
+                },
+                "bandwidthPriority": {
+                  "name": "10"
+                },
+                "exceptions": []
+              },
+              "properties": []
             }
           ],
           "sections": [
             {
               "section_index": 1,
               "section_name": "Example WNW Section",
-              "section_id": "00000000-0000-0000-0000-000000000023"
+              "section_id": "00000000-0000-0000-0000-000000000041"
             }
           ],
           "audit": {
@@ -107,7 +227,12 @@
             {
               "index_in_section": 1,
               "section_name": "Example WNW Section",
-              "rule_name": "Example WNW Rule"
+              "rule_name": "Example WNW Rule Min"
+            },
+            {
+              "index_in_section": 2,
+              "section_name": "Example WNW Section",
+              "rule_name": "Example WNW Rule KS"
             }
           ],
           "policy_enabled": false

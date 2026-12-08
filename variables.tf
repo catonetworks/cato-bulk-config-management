@@ -94,19 +94,19 @@ variable "wifi_ssid_passkeys" {
 }
 
 variable "rpf_rules_json_file_path" {
-  description = "Path to the Remote Port Forward rules/sections JSON. Overridden by scripts/bulk_apply.py with the allocated-IP-remapped staging copy (config_data/.remapped/) when deploying to a target tenant -- RPF rules reference allocated IPs (externalIp) whose display names embed the tenant-specific IP. See scripts/remap_allocated_ips.py."
+  description = "Path to the Remote Port Forward rules/sections JSON. Defaults to null -- when unset the path follows config_data_dir (config_data_dir/all_rpf_rules_and_sections.json), so -var config_data_dir redirects it like every other file. Set explicitly only to inject an allocated-IP-remapped staging copy (scripts/bulk_apply.py does this per target tenant, since RPF externalIp display names embed the tenant-specific IP -- see scripts/remap_allocated_ips.py)."
   type        = string
-  default     = "config_data/all_rpf_rules_and_sections.json"
+  default     = null
 }
 
 variable "wnw_rules_json_file_path" {
-  description = "Path to the WAN Network rules/sections JSON. Overridden by scripts/bulk_apply.py with the allocated-IP-remapped staging copy (config_data/.remapped/) when deploying to a target tenant -- allocationIp display names embed the tenant-specific IP, so source names never resolve in a target. See scripts/remap_allocated_ips.py."
+  description = "Path to the WAN Network rules/sections JSON. Defaults to null -- when unset the path follows config_data_dir (config_data_dir/all_wnw_rules_and_sections.json), so -var config_data_dir redirects it like every other file. Set explicitly only to inject an allocated-IP-remapped staging copy (scripts/bulk_apply.py does this per target tenant, since allocationIp display names embed the tenant-specific IP -- see scripts/remap_allocated_ips.py)."
   type        = string
-  default     = "config_data/all_wnw_rules_and_sections.json"
+  default     = null
 }
 
 variable "allocated_ips_json_file_path" {
-  description = "Path to the allocated-IPs export (catocli export allocated_ips) carrying each allocation's stable (description, popLocation) identity -- used to resolve rule externalIp refs against THIS tenant via the cato_allocatedIp data source."
+  description = "Path to the allocated-IPs export (catocli export allocated_ips) carrying each allocation's stable (description, popLocation) identity -- used to resolve rule externalIp refs against THIS tenant via the cato_allocatedIp data source. Defaults to null -- when unset the path follows config_data_dir (config_data_dir/allocated_ips.json)."
   type        = string
-  default     = "config_data/allocated_ips.json"
+  default     = null
 }

@@ -1,16 +1,26 @@
 [
   {
-    "id": "1000007",
-    "name": "Example Subscription Group",
+    "id": "1000014",
+    "name": "Example Subscription Group KS",
     "mailing_list": [
       {
-        "name": "Example Mailing List"
+        "name": "Example Mailing List KS"
       }
     ],
     "integration": [
       {
-        "name": "Example Webhook"
+        "name": "Example Webhook KS"
       }
     ]
+  },
+  {
+    "id": "1000013",
+    "name": "Example Subscription Group Min",
+    "mailing_list": [
+      {
+        "name": "Example Mailing List Min"
+      }
+    ],
+    "integration": []
   }
 ]

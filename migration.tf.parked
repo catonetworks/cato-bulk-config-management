@@ -325,7 +325,7 @@ locals {
   ao_migrate_policy = local.ao_migrate_json.data.policy.ztnaAlwaysOn.policy
   ao_migrate_rules  = { for rw in local.ao_migrate_policy.rules : rw.rule.name => rw.rule.id }
   ao_migrate_sections = {
-    for s in local.ao_migrate_policy.sections : s.section_name => s.section_id
+    for s in local.ao_migrate_policy.sections : s.section_name => s.section_id if try(s.section_id, null) != null && try(s.section_id, "") != ""
   }
 }
 
@@ -362,7 +362,7 @@ import {
 locals {
   apc = jsondecode(file("${var.config_data_dir}/all_apc_rules_and_sections.json")).data.policy.applicationControl.policy
 
-  apc_sections = { for s in local.apc.sections : s.section_name => s }
+  apc_sections = { for s in local.apc.sections : s.section_name => s if try(s.section_id, null) != null && try(s.section_id, "") != "" }
   apc_rules    = { for r in local.apc.rules : r.rule.name => r.rule }
 }
 
@@ -381,6 +381,32 @@ import {
 # cato_bulk_apc_move_rule.all_apc_rules is plan-time ordering orchestration --
 # it has no live object of its own, so it is never imported; it's created on
 # the first apply after the resources above are adopted.
+
+# ---- Anti-Malware File Hash (amfh) ------------------------------------------
+# AMFH was the one policy family missing from this file, so its rules fell
+# through to a create and collided (ruleNameAlreadyExists) with the live rules.
+# Same shape as apc: key by rule name, adopt by the export's rule id.
+locals {
+  amfh = jsondecode(file("${var.config_data_dir}/all_amfh_rules_and_sections.json")).data.policy.antiMalwareFileHash.policy
+
+  amfh_sections = { for s in local.amfh.sections : s.section_name => s if try(s.section_id, null) != null && try(s.section_id, "") != "" }
+  amfh_rules    = { for r in local.amfh.rules : r.rule.name => r.rule }
+}
+
+import {
+  for_each = local.amfh_sections
+  to       = module.amfh_rules.cato_anti_malware_file_hash_section.sections[each.key]
+  id       = each.value.section_id
+}
+
+import {
+  for_each = local.amfh_rules
+  to       = module.amfh_rules.cato_anti_malware_file_hash_rule.rules[each.key]
+  id       = each.value.id
+}
+
+# cato_bulk_anti_malware_file_hash_move_rule.all_amfh_rules is plan-time ordering
+# orchestration -- no live object of its own, so it is never imported.
 
 # ---- Client Connectivity (cc) -----------------------------------------------
 locals {
@@ -415,7 +441,7 @@ import {
 locals {
   ifw_migration = jsondecode(file("${var.config_data_dir}/all_ifw_rules_and_sections.json")).data.policy.internetFirewall.policy
 
-  ifw_main_sections = { for s in local.ifw_migration.sections : s.section_name => s if try(s.sub_policy_name, null) == null }
+  ifw_main_sections = { for s in local.ifw_migration.sections : s.section_name => s if try(s.sub_policy_name, null) == null && try(s.section_id, null) != null && try(s.section_id, "") != "" }
   ifw_main_rules    = { for r in local.ifw_migration.rules : r.rule.name => r.rule if try(r.sub_policy_name, null) == null }
   ifw_sub_policies  = { for sp in try(local.ifw_migration.sub_policies, []) : sp.sub_policy_name => sp }
   ifw_sub_rules     = { for r in local.ifw_migration.rules : "${r.sub_policy_name}::${r.rule.name}" => r.rule if try(r.sub_policy_name, null) != null }
@@ -452,11 +478,11 @@ locals {
 
   lanfw_main_sections = {
     for s in local.lanfw.sections : s.section_name => s
-    if try(s.sub_policy_name, null) == null
+    if try(s.sub_policy_name, null) == null && try(s.section_id, null) != null && try(s.section_id, "") != ""
   }
   lanfw_sub_sections = {
     for s in local.lanfw.sections : "${s.sub_policy_name}::${s.section_name}" => s
-    if try(s.sub_policy_name, null) != null
+    if try(s.sub_policy_name, null) != null && try(s.section_id, null) != null && try(s.section_id, "") != ""
   }
   lanfw_sub_policies = {
     for sp in try(local.lanfw.sub_policies, []) : sp.sub_policy_name => sp
@@ -509,7 +535,7 @@ import {
 locals {
   pa_migrate_json     = jsondecode(file("${var.config_data_dir}/all_pa_rules_and_sections.json"))
   pa_migrate_rules    = { for rw in local.pa_migrate_json.data.policy.privateAccess.policy.rules : rw.rule.name => rw.rule.id }
-  pa_migrate_sections = { for s in try(local.pa_migrate_json.data.policy.privateAccess.policy.sections, []) : s.section_name => s.section_id if try(s.section_id, null) != null }
+  pa_migrate_sections = { for s in try(local.pa_migrate_json.data.policy.privateAccess.policy.sections, []) : s.section_name => s.section_id if try(s.section_id, null) != null && try(s.section_id, "") != "" }
 }
 
 import {
@@ -533,7 +559,7 @@ import {
 locals {
   rpf_migration_json     = jsondecode(file("${var.config_data_dir}/all_rpf_rules_and_sections.json"))
   rpf_migration_policy   = local.rpf_migration_json.data.policy.remotePortFwd.policy
-  rpf_migration_sections = { for s in local.rpf_migration_policy.sections : s.section_name => s.section_id }
+  rpf_migration_sections = { for s in local.rpf_migration_policy.sections : s.section_name => s.section_id if try(s.section_id, null) != null && try(s.section_id, "") != "" }
   rpf_migration_rules    = { for rw in local.rpf_migration_policy.rules : rw.rule.name => rw.rule.id }
 }
 
@@ -553,7 +579,7 @@ import {
 locals {
   ssia_migration_json     = jsondecode(file("${var.config_data_dir}/all_ssia_rules_and_sections.json"))
   ssia_migration_policy   = local.ssia_migration_json.data.policy.sdpStaticIpAllocation.policy
-  ssia_migration_sections = { for s in local.ssia_migration_policy.sections : s.section_name => s.section_id }
+  ssia_migration_sections = { for s in local.ssia_migration_policy.sections : s.section_name => s.section_id if try(s.section_id, null) != null && try(s.section_id, "") != "" }
   ssia_migration_rules    = { for rw in local.ssia_migration_policy.rules : rw.rule.name => rw.rule.id }
 }
 
@@ -573,7 +599,7 @@ import {
 locals {
   swp_migration_json     = jsondecode(file("${var.config_data_dir}/all_swp_rules_and_sections.json"))
   swp_migration_policy   = local.swp_migration_json.data.policy.siteWebProxy.policy
-  swp_migration_sections = { for s in local.swp_migration_policy.sections : s.section_name => s.section_id }
+  swp_migration_sections = { for s in local.swp_migration_policy.sections : s.section_name => s.section_id if try(s.section_id, null) != null && try(s.section_id, "") != "" }
   swp_migration_rules    = { for r in local.swp_migration_policy.rules : r.rule.name => r.rule.id }
 }
 
@@ -593,7 +619,7 @@ import {
 locals {
   sb_migration_json     = jsondecode(file("${var.config_data_dir}/all_sb_rules_and_sections.json"))
   sb_migration_policy   = local.sb_migration_json.data.policy.socketBypass.policy
-  sb_migration_sections = { for s in local.sb_migration_policy.sections : s.section_name => s.section_id }
+  sb_migration_sections = { for s in local.sb_migration_policy.sections : s.section_name => s.section_id if try(s.section_id, null) != null && try(s.section_id, "") != "" }
   sb_migration_rules    = { for rw in local.sb_migration_policy.rules : rw.rule.name => rw.rule.id }
 }
 
@@ -613,7 +639,7 @@ import {
 locals {
   st_migration_json     = jsondecode(file("${var.config_data_dir}/all_st_rules_and_sections.json"))
   st_migration_policy   = local.st_migration_json.data.policy.splitTunnel.policy
-  st_migration_sections = { for s in local.st_migration_policy.sections : s.section_name => s.section_id }
+  st_migration_sections = { for s in local.st_migration_policy.sections : s.section_name => s.section_id if try(s.section_id, null) != null && try(s.section_id, "") != "" }
   st_migration_rules    = { for rw in local.st_migration_policy.rules : rw.rule.name => rw.rule.id }
 }
 
@@ -635,7 +661,7 @@ locals {
 }
 
 import {
-  for_each = { for s in local.tls_migration.sections : s.section_name => s }
+  for_each = { for s in local.tls_migration.sections : s.section_name => s if try(s.section_id, null) != null && try(s.section_id, "") != "" }
 
   to = module.tls_rules.cato_tls_section.sections[each.key]
   id = each.value.section_id
@@ -653,7 +679,7 @@ import {
 locals {
   wf_migration = jsondecode(file("${var.config_data_dir}/all_wf_rules_and_sections.json")).data.policy.wanFirewall.policy
 
-  wf_main_sections = { for s in local.wf_migration.sections : s.section_name => s if try(s.sub_policy_name, null) == null }
+  wf_main_sections = { for s in local.wf_migration.sections : s.section_name => s if try(s.sub_policy_name, null) == null && try(s.section_id, null) != null && try(s.section_id, "") != "" }
   wf_main_rules    = { for r in local.wf_migration.rules : r.rule.name => r.rule if try(r.sub_policy_name, null) == null }
   wf_sub_policies  = { for sp in try(local.wf_migration.sub_policies, []) : sp.sub_policy_name => sp }
   wf_sub_rules     = { for r in local.wf_migration.rules : "${r.sub_policy_name}::${r.rule.name}" => r.rule if try(r.sub_policy_name, null) != null }
@@ -689,7 +715,7 @@ locals {
 }
 
 import {
-  for_each = { for s in local.wnw_migration.sections : s.section_name => s }
+  for_each = { for s in local.wnw_migration.sections : s.section_name => s if try(s.section_id, null) != null && try(s.section_id, "") != "" }
 
   to = module.wnw_rules.cato_wnw_section.sections[each.key]
   id = each.value.section_id

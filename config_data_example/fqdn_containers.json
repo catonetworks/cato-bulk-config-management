@@ -1,12 +1,23 @@
 [
   {
-    "id": "1000003",
-    "name": "Example FQDN Container",
-    "description": "Example FQDN container",
+    "id": "1000006",
+    "name": "Example FQDN Container KS",
+    "description": "Kitchen-sink FQDN container",
     "mode": "INLINE",
     "values": [
       "example.com",
-      "www.example.com"
+      "www.example.com",
+      "api.example.com",
+      "cdn.example.com"
+    ]
+  },
+  {
+    "id": "1000005",
+    "name": "Example FQDN Container Min",
+    "description": "Minimal FQDN container",
+    "mode": "INLINE",
+    "values": [
+      "example.com"
     ]
   }
 ]

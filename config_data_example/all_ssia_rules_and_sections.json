@@ -11,9 +11,31 @@
                 "updatedTime": "2024-01-01T00:00:00Z"
               },
               "rule": {
-                "id": "00000000-0000-0000-0000-000000000015",
-                "name": "Example SSIA Rule",
-                "description": "Example rule",
+                "id": "00000000-0000-0000-0000-000000000026",
+                "name": "Example SSIA Rule Min",
+                "description": "Minimal example rule",
+                "section": {
+                  "name": ""
+                },
+                "enabled": true,
+                "source": {
+                  "user": {
+                    "name": "Jonny AlwaysOn"
+                  }
+                },
+                "ip": "10.42.0.10"
+              },
+              "properties": []
+            },
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000027",
+                "name": "Example SSIA Rule KS",
+                "description": "Kitchen-sink example rule",
                 "section": {
                   "name": ""
                 },
@@ -39,7 +61,12 @@
             {
               "index_in_section": 1,
               "section_name": "",
-              "rule_name": "Example SSIA Rule"
+              "rule_name": "Example SSIA Rule Min"
+            },
+            {
+              "index_in_section": 2,
+              "section_name": "",
+              "rule_name": "Example SSIA Rule KS"
             }
           ]
         }

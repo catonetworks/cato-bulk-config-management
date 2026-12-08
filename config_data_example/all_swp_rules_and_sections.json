@@ -17,9 +17,27 @@
                 "enabled": false,
                 "fqdn": "proxy.example.com",
                 "port": 8080,
-                "id": "00000000-0000-0000-0000-000000000017",
-                "name": "Example SWP Rule",
-                "description": "Example rule"
+                "id": "00000000-0000-0000-0000-000000000030",
+                "name": "Example SWP Rule Min",
+                "description": "Minimal example rule"
+              },
+              "properties": []
+            },
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "section": {
+                  "name": ""
+                },
+                "enabled": false,
+                "fqdn": "proxy.example.com",
+                "port": 8080,
+                "id": "00000000-0000-0000-0000-000000000031",
+                "name": "Example SWP Rule KS",
+                "description": "Kitchen-sink example rule"
               },
               "properties": []
             }
@@ -35,7 +53,12 @@
             {
               "index_in_section": 1,
               "section_name": "",
-              "rule_name": "Example SWP Rule"
+              "rule_name": "Example SWP Rule Min"
+            },
+            {
+              "index_in_section": 2,
+              "section_name": "",
+              "rule_name": "Example SWP Rule KS"
             }
           ]
         }

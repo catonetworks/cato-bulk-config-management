@@ -11,9 +11,9 @@
                 "updatedTime": "2024-01-01T00:00:00Z"
               },
               "rule": {
-                "id": "00000000-0000-0000-0000-000000000003",
-                "name": "Example APC Rule",
-                "description": "Example rule",
+                "id": "00000000-0000-0000-0000-000000000005",
+                "name": "Example APC Rule Min",
+                "description": "Minimal example rule",
                 "section": {
                   "name": "Example APC Section"
                 },
@@ -22,11 +22,109 @@
                 "applicationRule": {
                   "application": {
                     "application": null,
-                    "customApp": [
-                      {
-                        "name": "Example Custom Application"
+                    "customApp": {
+                      "name": "Example Custom App Min"
+                    },
+                    "appCategory": null,
+                    "customCategory": null,
+                    "sanctionedAppsCategory": null,
+                    "applicationType": []
+                  },
+                  "applicationActivitySatisfy": "ANY",
+                  "applicationActivity": [],
+                  "accessMethod": [],
+                  "source": {
+                    "country": [],
+                    "host": [],
+                    "site": [],
+                    "subnet": [],
+                    "ip": [],
+                    "ipRange": [],
+                    "globalIpRange": [],
+                    "networkInterface": [],
+                    "siteNetworkSubnet": [],
+                    "floatingSubnet": [],
+                    "user": [],
+                    "usersGroup": [],
+                    "group": [],
+                    "systemGroup": []
+                  },
+                  "device": [],
+                  "action": "ALLOW",
+                  "tracking": {
+                    "event": {
+                      "enabled": true
+                    },
+                    "alert": {
+                      "enabled": false,
+                      "frequency": "HOURLY",
+                      "subscriptionGroup": [],
+                      "webhook": [],
+                      "mailingList": []
+                    }
+                  },
+                  "schedule": {
+                    "activeOn": "ALWAYS",
+                    "customTimeframe": null,
+                    "customRecurring": null
+                  },
+                  "severity": "HIGH",
+                  "applicationCriteriaSatisfy": "ALL",
+                  "applicationCriteria": {
+                    "attributes": {
+                      "complianceAttributes": {
+                        "iso27001": "ANY",
+                        "sox": "ANY",
+                        "hippa": "ANY",
+                        "soc1": "ANY",
+                        "soc2": "ANY",
+                        "soc3": "ANY",
+                        "isae3402": "ANY",
+                        "pciDss": "ANY"
+                      },
+                      "securityAttributes": {
+                        "mfa": "ANY",
+                        "encryptionAtRest": "ANY",
+                        "auditTrail": "ANY",
+                        "rbac": "ANY",
+                        "rememberPassword": "ANY",
+                        "sso": "ANY",
+                        "trustedCertificate": "ANY",
+                        "tlsEnforcement": "ANY",
+                        "httpSecurityHeaders": "ANY"
                       }
-                    ],
+                    },
+                    "originCountry": [],
+                    "risk": [],
+                    "aiRisk": []
+                  },
+                  "actionConfig": {
+                    "userNotification": []
+                  }
+                }
+              },
+              "properties": []
+            },
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000006",
+                "name": "Example APC Rule KS",
+                "description": "Kitchen-sink example rule",
+                "section": {
+                  "name": "Example APC Section"
+                },
+                "enabled": false,
+                "ruleType": "APPLICATION",
+                "applicationRule": {
+                  "application": {
+                    "application": null,
+                    "customApp": {
+                      "name": "Example Custom App KS"
+                    },
                     "appCategory": null,
                     "customCategory": null,
                     "sanctionedAppsCategory": null,
@@ -112,7 +210,7 @@
             {
               "section_index": 1,
               "section_name": "Example APC Section",
-              "section_id": "00000000-0000-0000-0000-000000000004"
+              "section_id": "00000000-0000-0000-0000-000000000007"
             }
           ],
           "audit": {
@@ -125,7 +223,12 @@
             {
               "index_in_section": 1,
               "section_name": "Example APC Section",
-              "rule_name": "Example APC Rule"
+              "rule_name": "Example APC Rule Min"
+            },
+            {
+              "index_in_section": 2,
+              "section_name": "Example APC Section",
+              "rule_name": "Example APC Rule KS"
             }
           ]
         }

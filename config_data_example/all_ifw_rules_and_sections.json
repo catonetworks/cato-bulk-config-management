@@ -11,9 +11,9 @@
                 "updatedTime": "2024-01-01T00:00:00Z"
               },
               "rule": {
-                "id": "00000000-0000-0000-0000-000000000008",
-                "name": "Example IFW Rule",
-                "description": "Example rule",
+                "id": "00000000-0000-0000-0000-000000000014",
+                "name": "Example IFW Rule Min",
+                "description": "Minimal example rule",
                 "section": {
                   "name": "Example IFW Section"
                 },
@@ -36,11 +36,7 @@
                   "floatingSubnet": [],
                   "user": [],
                   "usersGroup": [],
-                  "group": [
-                    {
-                      "name": "Example Group"
-                    }
-                  ],
+                  "group": [],
                   "systemGroup": []
                 },
                 "connectionOrigin": "ANY",
@@ -67,11 +63,7 @@
                   "ip": [],
                   "subnet": [],
                   "ipRange": [],
-                  "globalIpRange": [
-                    {
-                      "name": "Example Global IP Range"
-                    }
-                  ],
+                  "globalIpRange": [],
                   "remoteAsn": [],
                   "containers": {
                     "fqdnContainer": [],
@@ -82,7 +74,7 @@
                   "standard": [],
                   "custom": []
                 },
-                "action": "ALLOW",
+                "action": "RBI",
                 "tracking": {
                   "event": {
                     "enabled": true
@@ -103,13 +95,167 @@
                 "exceptions": []
               },
               "properties": []
+            },
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000015",
+                "name": "Example IFW Rule KS",
+                "description": "Kitchen-sink example rule",
+                "section": {
+                  "name": "Example IFW Section"
+                },
+                "enabled": true,
+                "activePeriod": {
+                  "effectiveFrom": null,
+                  "expiresAt": null,
+                  "useEffectiveFrom": false,
+                  "useExpiresAt": false
+                },
+                "source": {
+                  "ip": [],
+                  "host": [
+                    {
+                      "name": "Example Host KS"
+                    }
+                  ],
+                  "site": [],
+                  "subnet": [],
+                  "ipRange": [],
+                  "globalIpRange": [
+                    {
+                      "name": "Example Global IP Range KS"
+                    }
+                  ],
+                  "networkInterface": [],
+                  "siteNetworkSubnet": [],
+                  "floatingSubnet": [],
+                  "user": [],
+                  "usersGroup": [],
+                  "group": [
+                    {
+                      "name": "Example Group KS"
+                    }
+                  ],
+                  "systemGroup": [
+                    {
+                      "name": "All Users"
+                    }
+                  ]
+                },
+                "connectionOrigin": "ANY",
+                "country": [],
+                "device": [],
+                "deviceOS": [],
+                "deviceAttributes": {
+                  "category": [],
+                  "type": [],
+                  "model": [],
+                  "manufacturer": [],
+                  "os": [],
+                  "osVersion": []
+                },
+                "destination": {
+                  "application": [],
+                  "customApp": [
+                    {
+                      "name": "Example Custom App KS"
+                    }
+                  ],
+                  "appCategory": [
+                    {
+                      "name": "Uncategorized"
+                    }
+                  ],
+                  "customCategory": [],
+                  "sanctionedAppsCategory": [
+                    {
+                      "name": "Sanctioned Apps"
+                    }
+                  ],
+                  "country": [
+                    {
+                      "name": "United States"
+                    }
+                  ],
+                  "domain": [],
+                  "fqdn": [],
+                  "ip": [],
+                  "subnet": [],
+                  "ipRange": [],
+                  "globalIpRange": [
+                    {
+                      "name": "Example Global IP Range KS"
+                    }
+                  ],
+                  "remoteAsn": [],
+                  "containers": {
+                    "fqdnContainer": [
+                      {
+                        "name": "Example FQDN Container KS"
+                      }
+                    ],
+                    "ipAddressRangeContainer": [
+                      {
+                        "name": "Example IP Range Container KS"
+                      }
+                    ]
+                  }
+                },
+                "service": {
+                  "standard": [
+                    {
+                      "name": "HTTP(S)"
+                    },
+                    {
+                      "name": "DNS over TLS"
+                    }
+                  ],
+                  "custom": []
+                },
+                "action": "RBI",
+                "tracking": {
+                  "event": {
+                    "enabled": true
+                  },
+                  "alert": {
+                    "enabled": true,
+                    "frequency": "IMMEDIATE",
+                    "subscriptionGroup": [
+                      {
+                        "name": "Example Subscription Group KS"
+                      }
+                    ],
+                    "webhook": [
+                      {
+                        "name": "Example Webhook KS"
+                      }
+                    ],
+                    "mailingList": [
+                      {
+                        "name": "Example Mailing List KS"
+                      }
+                    ]
+                  }
+                },
+                "schedule": {
+                  "activeOn": "ALWAYS",
+                  "customTimeframePolicySchedule": null,
+                  "customRecurringPolicySchedule": null
+                },
+                "exceptions": []
+              },
+              "properties": []
             }
           ],
           "sections": [
             {
               "section_index": 1,
               "section_name": "Example IFW Section",
-              "section_id": "00000000-0000-0000-0000-000000000009"
+              "section_id": "00000000-0000-0000-0000-000000000016"
             }
           ],
           "audit": {
@@ -121,7 +267,12 @@
             {
               "index_in_section": 1,
               "section_name": "Example IFW Section",
-              "rule_name": "Example IFW Rule"
+              "rule_name": "Example IFW Rule Min"
+            },
+            {
+              "index_in_section": 2,
+              "section_name": "Example IFW Section",
+              "rule_name": "Example IFW Rule KS"
             }
           ],
           "sub_policies": []

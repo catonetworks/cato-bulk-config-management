@@ -11,9 +11,9 @@
                 "updatedTime": "2024-01-01T00:00:00Z"
               },
               "rule": {
-                "id": "00000000-0000-0000-0000-000000000016",
-                "name": "Example ST Rule",
-                "description": "Example rule",
+                "id": "00000000-0000-0000-0000-000000000028",
+                "name": "Example ST Rule Min",
+                "description": "Minimal example rule",
                 "section": {
                   "name": ""
                 },
@@ -41,6 +41,47 @@
                 }
               },
               "properties": []
+            },
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000029",
+                "name": "Example ST Rule KS",
+                "description": "Kitchen-sink example rule",
+                "section": {
+                  "name": ""
+                },
+                "enabled": true,
+                "action": "EXCLUDE",
+                "coverage": "ALL",
+                "routingPriority": "LAN",
+                "country": [],
+                "platform": [],
+                "destination": {
+                  "application": [],
+                  "domain": [],
+                  "fqdn": [],
+                  "globalIpRange": [
+                    {
+                      "name": "Example Global IP Range KS"
+                    }
+                  ]
+                },
+                "dnsExclusion": {
+                  "domain": []
+                },
+                "source": {
+                  "user": [],
+                  "usersGroup": []
+                },
+                "sourceNetwork": {
+                  "sourceNetworkType": "ANY_UNMANAGED_NETWORK"
+                }
+              },
+              "properties": []
             }
           ],
           "sections": [],
@@ -54,7 +95,12 @@
             {
               "index_in_section": 1,
               "section_name": "",
-              "rule_name": "Example ST Rule"
+              "rule_name": "Example ST Rule Min"
+            },
+            {
+              "index_in_section": 2,
+              "section_name": "",
+              "rule_name": "Example ST Rule KS"
             }
           ]
         }

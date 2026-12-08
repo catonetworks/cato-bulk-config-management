@@ -16,12 +16,32 @@
                 },
                 "enabled": false,
                 "action": "BLOCK",
-                "expirationDate": null,
+                "expirationDate": "2099-12-31T00:00:00.000Z",
                 "fileName": "example.exe",
-                "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+                "sha256": "399cc6a3a84b9aa56fd0a4b5bcd6361c365c466c6c1954b76ceec8a8e0971851",
                 "id": "00000000-0000-0000-0000-000000000001",
-                "name": "Example AMFH Rule",
-                "description": "Example rule"
+                "name": "Example AMFH Rule Min",
+                "description": "Minimal example rule"
+              },
+              "properties": []
+            },
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "section": {
+                  "name": ""
+                },
+                "enabled": false,
+                "action": "BLOCK",
+                "expirationDate": "2099-12-31T00:00:00.000Z",
+                "fileName": "example.exe",
+                "sha256": "399cc6a3a84b9aa56fd0a4b5bcd6361c365c466c6c1954b76ceec8a8e0971852",
+                "id": "00000000-0000-0000-0000-000000000002",
+                "name": "Example AMFH Rule KS",
+                "description": "Kitchen-sink example rule"
               },
               "properties": []
             }
@@ -37,7 +57,12 @@
             {
               "index_in_section": 1,
               "section_name": "",
-              "rule_name": "Example AMFH Rule"
+              "rule_name": "Example AMFH Rule Min"
+            },
+            {
+              "index_in_section": 2,
+              "section_name": "",
+              "rule_name": "Example AMFH Rule KS"
             }
           ]
         }

@@ -1,9 +1,19 @@
 [
   {
-    "id": "1000009",
+    "id": "1000017",
     "name": "New York - 192.0.2.100",
-    "description": "Example allocation",
+    "description": "Minimal allocation",
     "ip": "192.0.2.100",
+    "allocationType": "SYSTEM",
+    "popLocation": {
+      "name": "New York"
+    }
+  },
+  {
+    "id": "1000018",
+    "name": "New York - 192.0.2.101",
+    "description": "Kitchen-sink allocation",
+    "ip": "192.0.2.101",
     "allocationType": "SYSTEM",
     "popLocation": {
       "name": "New York"

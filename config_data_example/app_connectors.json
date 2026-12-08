@@ -1,19 +1,42 @@
 {
   "connectors": [
     {
-      "id": "1000016",
-      "name": "Example Connector",
-      "description": "Example ZTNA app connector",
-      "groupName": "Example Connector Group",
+      "id": "1000036",
+      "name": "Example Connector Min",
+      "description": "Minimal connector",
+      "groupName": "Example Connector Group Min",
       "type": "VIRTUAL",
       "serialNumber": "EXAMPLE-SN-0001",
       "socketId": null,
       "socketModel": null,
       "location": {
         "address": "1 Example St",
-        "cityName": "New York",
+        "cityName": "New York City",
         "countryCode": "US",
         "stateCode": "US-NY",
+        "timezone": "America/New_York"
+      },
+      "preferredPopLocation": {
+        "preferredOnly": false,
+        "automatic": true,
+        "primary": null,
+        "secondary": null
+      }
+    },
+    {
+      "id": "1000037",
+      "name": "Example Connector KS",
+      "description": "Kitchen-sink connector",
+      "groupName": "Example Connector Group KS",
+      "type": "VIRTUAL",
+      "serialNumber": "EXAMPLE-SN-0002",
+      "socketId": null,
+      "socketModel": null,
+      "location": {
+        "address": "2 Example Ave",
+        "cityName": "Boston",
+        "countryCode": "US",
+        "stateCode": "US-MA",
         "timezone": "America/New_York"
       },
       "preferredPopLocation": {
@@ -25,6 +48,7 @@
     }
   ],
   "groups": [
-    "Example Connector Group"
+    "Example Connector Group Min",
+    "Example Connector Group KS"
   ]
 }

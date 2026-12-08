@@ -11,9 +11,37 @@
                 "updatedTime": "2024-01-01T00:00:00Z"
               },
               "rule": {
-                "id": "00000000-0000-0000-0000-000000000007",
-                "name": "Example DIA Rule",
-                "description": "Example rule",
+                "id": "00000000-0000-0000-0000-000000000012",
+                "name": "Example DIA Rule Min",
+                "description": "Minimal example rule",
+                "section": {
+                  "name": ""
+                },
+                "enabled": true,
+                "country": [],
+                "devicePostureProfile": [],
+                "platform": [],
+                "range": {
+                  "globalIpRange": {
+                    "name": "EMEA-ZTNA"
+                  }
+                },
+                "source": {
+                  "user": [],
+                  "usersGroup": []
+                }
+              },
+              "properties": []
+            },
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000013",
+                "name": "Example DIA Rule KS",
+                "description": "Kitchen-sink example rule",
                 "section": {
                   "name": ""
                 },
@@ -45,7 +73,12 @@
             {
               "index_in_section": 1,
               "section_name": "",
-              "rule_name": "Example DIA Rule"
+              "rule_name": "Example DIA Rule Min"
+            },
+            {
+              "index_in_section": 2,
+              "section_name": "",
+              "rule_name": "Example DIA Rule KS"
             }
           ]
         }

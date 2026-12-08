@@ -1,8 +1,46 @@
 [
   {
-    "id": "1000017",
-    "name": "Example Private Application",
-    "description": "Example private application",
+    "id": "1000039",
+    "name": "Example Private Application KS",
+    "description": "Kitchen-sink private application",
+    "internalAppAddress": "app2.internal.example.com",
+    "allowIcmpProtocol": true,
+    "probingEnabled": true,
+    "published": true,
+    "creationTime": "2024-01-01T00:00:00Z",
+    "privateAppProbing": {
+      "type": "ICMP_PING",
+      "interval": 10,
+      "faultThresholdDown": 3
+    },
+    "protocolPorts": [
+      {
+        "protocol": "TCP",
+        "port": [
+          "443",
+          "8443"
+        ],
+        "portRange": null
+      },
+      {
+        "protocol": "UDP",
+        "port": [
+          "53"
+        ],
+        "portRange": null
+      }
+    ],
+    "publishedAppDomain": {
+      "id": null,
+      "publishedAppDomain": "ks.example.com",
+      "catoIp": null,
+      "connectorGroupName": "Example Connector Group KS"
+    }
+  },
+  {
+    "id": "1000038",
+    "name": "Example Private Application Min",
+    "description": "Minimal private application",
     "internalAppAddress": "app.internal.example.com",
     "allowIcmpProtocol": false,
     "probingEnabled": false,
@@ -24,9 +62,9 @@
     ],
     "publishedAppDomain": {
       "id": null,
-      "publishedAppDomain": "app.example.com",
+      "publishedAppDomain": "min.example.com",
       "catoIp": null,
-      "connectorGroupName": "Example Connector Group"
+      "connectorGroupName": "Example Connector Group Min"
     }
   }
 ]

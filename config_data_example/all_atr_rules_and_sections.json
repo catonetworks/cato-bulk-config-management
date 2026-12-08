@@ -11,9 +11,9 @@
                 "updatedTime": "2024-01-01T00:00:00Z"
               },
               "rule": {
-                "id": "00000000-0000-0000-0000-000000000005",
-                "name": "Example ATR Rule",
-                "description": "Example rule",
+                "id": "00000000-0000-0000-0000-000000000008",
+                "name": "Example ATR Rule Min",
+                "description": "Minimal example rule",
                 "section": {
                   "name": ""
                 },
@@ -47,6 +47,69 @@
                 "severity": "HIGH"
               },
               "properties": []
+            },
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000009",
+                "name": "Example ATR Rule KS",
+                "description": "Kitchen-sink example rule",
+                "section": {
+                  "name": ""
+                },
+                "enabled": true,
+                "application": {
+                  "name": "ChatGPT"
+                },
+                "headers": [],
+                "source": {
+                  "ip": [],
+                  "host": [
+                    {
+                      "name": "Example Host KS"
+                    }
+                  ],
+                  "site": [],
+                  "subnet": [],
+                  "ipRange": [],
+                  "globalIpRange": [
+                    {
+                      "name": "Example Global IP Range KS"
+                    }
+                  ],
+                  "networkInterface": [],
+                  "siteNetworkSubnet": [],
+                  "floatingSubnet": [],
+                  "user": [],
+                  "usersGroup": [],
+                  "group": [
+                    {
+                      "name": "Example Group KS"
+                    }
+                  ],
+                  "systemGroup": [
+                    {
+                      "name": "All Users"
+                    }
+                  ],
+                  "country": [
+                    {
+                      "name": "United States"
+                    }
+                  ]
+                },
+                "schedule": {
+                  "activeOn": "ALWAYS",
+                  "customTimeframe": null,
+                  "customRecurring": null
+                },
+                "action": "INJECT_HEADERS",
+                "severity": "HIGH"
+              },
+              "properties": []
             }
           ],
           "sections": [],
@@ -60,7 +123,12 @@
             {
               "index_in_section": 1,
               "section_name": "",
-              "rule_name": "Example ATR Rule"
+              "rule_name": "Example ATR Rule Min"
+            },
+            {
+              "index_in_section": 2,
+              "section_name": "",
+              "rule_name": "Example ATR Rule KS"
             }
           ]
         }

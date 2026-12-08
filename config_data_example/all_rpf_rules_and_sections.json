@@ -11,9 +11,9 @@
                 "updatedTime": "2024-01-01T00:00:00Z"
               },
               "rule": {
-                "id": "00000000-0000-0000-0000-000000000013",
-                "name": "Example RPF Rule",
-                "description": "Example rule",
+                "id": "00000000-0000-0000-0000-000000000022",
+                "name": "Example RPF Rule Min",
+                "description": "Minimal example rule",
                 "section": {
                   "name": ""
                 },
@@ -25,7 +25,50 @@
                   "from": 443,
                   "to": 443
                 },
-                "internalIp": "10.0.0.50",
+                "internalIp": "10.1.0.60",
+                "internalPortRange": {
+                  "from": 443,
+                  "to": 443
+                },
+                "forwardIcmp": true,
+                "remoteIPs": {
+                  "globalIpRange": [],
+                  "ip": [],
+                  "ipRange": [],
+                  "subnet": []
+                },
+                "restrictionType": "ALLOW_LIST",
+                "tracking": {
+                  "enabled": false,
+                  "frequency": "HOURLY",
+                  "subscriptionGroup": [],
+                  "webhook": [],
+                  "mailingList": []
+                }
+              },
+              "properties": []
+            },
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000023",
+                "name": "Example RPF Rule KS",
+                "description": "Kitchen-sink example rule",
+                "section": {
+                  "name": ""
+                },
+                "enabled": true,
+                "externalIp": {
+                  "name": "New York - 192.0.2.101"
+                },
+                "externalPortRange": {
+                  "from": 443,
+                  "to": 443
+                },
+                "internalIp": "10.1.0.60",
                 "internalPortRange": {
                   "from": 443,
                   "to": 443
@@ -60,7 +103,12 @@
             {
               "index_in_section": 1,
               "section_name": "",
-              "rule_name": "Example RPF Rule"
+              "rule_name": "Example RPF Rule Min"
+            },
+            {
+              "index_in_section": 2,
+              "section_name": "",
+              "rule_name": "Example RPF Rule KS"
             }
           ]
         }

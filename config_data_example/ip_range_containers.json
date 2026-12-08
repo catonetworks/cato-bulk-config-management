@@ -1,8 +1,24 @@
 [
   {
-    "id": "1000004",
-    "name": "Example IP Range Container",
-    "description": "Example IP range container",
+    "id": "1000008",
+    "name": "Example IP Range Container KS",
+    "description": "Kitchen-sink IP range container",
+    "mode": "INLINE",
+    "values": [
+      {
+        "from": "198.51.100.10",
+        "to": "198.51.100.20"
+      },
+      {
+        "from": "198.51.100.64",
+        "to": "198.51.100.127"
+      }
+    ]
+  },
+  {
+    "id": "1000007",
+    "name": "Example IP Range Container Min",
+    "description": "Minimal IP range container",
     "mode": "INLINE",
     "values": [
       {

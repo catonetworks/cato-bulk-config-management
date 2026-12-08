@@ -11,9 +11,9 @@
                 "updatedTime": "2024-01-01T00:00:00Z"
               },
               "rule": {
-                "id": "00000000-0000-0000-0000-000000000018",
-                "name": "Example TLS Rule",
-                "description": "Example rule",
+                "id": "00000000-0000-0000-0000-000000000032",
+                "name": "Example TLS Rule Min",
+                "description": "Minimal example rule",
                 "section": {
                   "name": ""
                 },
@@ -59,6 +59,92 @@
                 "untrustedCertificateAction": "ALLOW"
               },
               "properties": []
+            },
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000033",
+                "name": "Example TLS Rule KS",
+                "description": "Kitchen-sink example rule",
+                "section": {
+                  "name": ""
+                },
+                "enabled": true,
+                "source": {
+                  "user": [],
+                  "floatingSubnet": [],
+                  "globalIpRange": [
+                    {
+                      "name": "Example Global IP Range KS"
+                    }
+                  ],
+                  "group": [
+                    {
+                      "name": "Example Group KS"
+                    }
+                  ],
+                  "host": [
+                    {
+                      "name": "Example Host KS"
+                    }
+                  ],
+                  "subnet": [],
+                  "ipRangeTlsInspectSource": [],
+                  "networkInterface": [],
+                  "site": [],
+                  "systemGroup": [
+                    {
+                      "name": "All Users"
+                    }
+                  ],
+                  "usersGroup": [],
+                  "ip": [],
+                  "siteNetworkSubnet": []
+                },
+                "platform": [],
+                "country": [],
+                "devicePostureProfile": [],
+                "connectionOrigin": "ANY",
+                "application": {
+                  "application": [],
+                  "appCategory": [
+                    {
+                      "name": "Uncategorized"
+                    }
+                  ],
+                  "country": [],
+                  "customApp": [
+                    {
+                      "name": "Example Custom App KS"
+                    }
+                  ],
+                  "customCategory": [],
+                  "customServiceIp": [],
+                  "domain": [],
+                  "fqdn": [],
+                  "subnet": [],
+                  "ip": [],
+                  "ipRangeTlsInspectApplication": [],
+                  "globalIpRange": [],
+                  "customService": [],
+                  "remoteAsn": [],
+                  "service": [
+                    {
+                      "name": "HTTP(S)"
+                    },
+                    {
+                      "name": "DNS over TLS"
+                    }
+                  ],
+                  "tlsInspectCategory": []
+                },
+                "action": "BYPASS",
+                "untrustedCertificateAction": "ALLOW"
+              },
+              "properties": []
             }
           ],
           "sections": [],
@@ -75,7 +161,12 @@
             {
               "index_in_section": 1,
               "section_name": "",
-              "rule_name": "Example TLS Rule"
+              "rule_name": "Example TLS Rule Min"
+            },
+            {
+              "index_in_section": 2,
+              "section_name": "",
+              "rule_name": "Example TLS Rule KS"
             }
           ]
         }

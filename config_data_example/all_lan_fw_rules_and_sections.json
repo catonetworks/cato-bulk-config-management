@@ -8,7 +8,7 @@
             {
               "section_index": 1,
               "section_name": "Example LAN Section",
-              "section_id": "00000000-0000-0000-0000-000000000011"
+              "section_id": "00000000-0000-0000-0000-000000000019"
             }
           ],
           "audit": {
@@ -23,9 +23,9 @@
                 "updatedTime": "2024-01-01T00:00:00Z"
               },
               "rule": {
-                "id": "00000000-0000-0000-0000-000000000010",
-                "name": "Example LAN Rule",
-                "description": "Example rule",
+                "id": "00000000-0000-0000-0000-000000000017",
+                "name": "Example LAN Rule Min",
+                "description": "Minimal example rule",
                 "section": {
                   "name": "Example LAN Section"
                 },
@@ -33,7 +33,7 @@
                 "site": {
                   "site": [
                     {
-                      "name": "Example Site 1"
+                      "name": "Example Site Min"
                     }
                   ],
                   "group": []
@@ -77,6 +77,95 @@
               },
               "properties": [],
               "firewall_rules": []
+            },
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000018",
+                "name": "Example LAN Rule KS",
+                "description": "Kitchen-sink example rule",
+                "section": {
+                  "name": "Example LAN Section"
+                },
+                "enabled": true,
+                "site": {
+                  "site": [
+                    {
+                      "name": "Example Site KS"
+                    }
+                  ],
+                  "group": []
+                },
+                "source": {
+                  "vlan": [],
+                  "ipRange": [],
+                  "group": [
+                    {
+                      "name": "Example Group KS"
+                    }
+                  ],
+                  "subnet": [],
+                  "networkInterface": [],
+                  "systemGroup": [
+                    {
+                      "name": "All Users"
+                    }
+                  ],
+                  "host": [
+                    {
+                      "name": "Example Host KS"
+                    }
+                  ],
+                  "ip": [],
+                  "globalIpRange": [
+                    {
+                      "name": "Example Global IP Range KS"
+                    }
+                  ],
+                  "floatingSubnet": [],
+                  "siteNetworkSubnet": []
+                },
+                "destination": {
+                  "vlan": [],
+                  "ipRange": [],
+                  "subnet": [],
+                  "networkInterface": [],
+                  "systemGroup": [],
+                  "host": [
+                    {
+                      "name": "Example Host KS"
+                    }
+                  ],
+                  "ip": [],
+                  "globalIpRange": [
+                    {
+                      "name": "Example Global IP Range KS"
+                    }
+                  ],
+                  "group": [
+                    {
+                      "name": "Example Group KS"
+                    }
+                  ],
+                  "floatingSubnet": [],
+                  "siteNetworkSubnet": []
+                },
+                "direction": "BOTH",
+                "service": {
+                  "simple": [],
+                  "custom": []
+                },
+                "nat": {
+                  "enabled": false,
+                  "natType": "DYNAMIC_PAT"
+                },
+                "transport": "LAN"
+              },
+              "properties": [],
+              "firewall_rules": []
             }
           ],
           "sub_policies": [],
@@ -84,7 +173,12 @@
             {
               "index_in_section": 1,
               "section_name": "Example LAN Section",
-              "rule_name": "Example LAN Rule"
+              "rule_name": "Example LAN Rule Min"
+            },
+            {
+              "index_in_section": 2,
+              "section_name": "Example LAN Section",
+              "rule_name": "Example LAN Rule KS"
             }
           ]
         }

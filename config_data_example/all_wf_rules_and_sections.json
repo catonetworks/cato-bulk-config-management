@@ -11,9 +11,9 @@
                 "updatedTime": "2024-01-01T00:00:00Z"
               },
               "rule": {
-                "id": "00000000-0000-0000-0000-000000000020",
-                "name": "Example WF Rule",
-                "description": "Example rule",
+                "id": "00000000-0000-0000-0000-000000000036",
+                "name": "Example WF Rule Min",
+                "description": "Minimal example rule",
                 "section": {
                   "name": "Example WF Section"
                 },
@@ -36,11 +36,7 @@
                   "floatingSubnet": [],
                   "user": [],
                   "usersGroup": [],
-                  "group": [
-                    {
-                      "name": "Example Group"
-                    }
-                  ],
+                  "group": [],
                   "systemGroup": []
                 },
                 "connectionOrigin": "ANY",
@@ -109,13 +105,173 @@
                 "exceptions": []
               },
               "properties": []
+            },
+            {
+              "audit": {
+                "updatedBy": "admin@example.com",
+                "updatedTime": "2024-01-01T00:00:00Z"
+              },
+              "rule": {
+                "id": "00000000-0000-0000-0000-000000000037",
+                "name": "Example WF Rule KS",
+                "description": "Kitchen-sink example rule",
+                "section": {
+                  "name": "Example WF Section"
+                },
+                "enabled": true,
+                "activePeriod": {
+                  "effectiveFrom": null,
+                  "expiresAt": null,
+                  "useEffectiveFrom": false,
+                  "useExpiresAt": false
+                },
+                "source": {
+                  "host": [
+                    {
+                      "name": "Example Host KS"
+                    }
+                  ],
+                  "site": [],
+                  "subnet": [],
+                  "ip": [],
+                  "ipRange": [],
+                  "globalIpRange": [
+                    {
+                      "name": "Example Global IP Range KS"
+                    }
+                  ],
+                  "networkInterface": [],
+                  "siteNetworkSubnet": [],
+                  "floatingSubnet": [],
+                  "user": [],
+                  "usersGroup": [],
+                  "group": [
+                    {
+                      "name": "Example Group KS"
+                    }
+                  ],
+                  "systemGroup": [
+                    {
+                      "name": "All Users"
+                    }
+                  ]
+                },
+                "connectionOrigin": "ANY",
+                "country": [],
+                "device": [],
+                "deviceOS": [],
+                "deviceAttributes": {
+                  "category": [],
+                  "type": [],
+                  "model": [],
+                  "manufacturer": [],
+                  "os": [],
+                  "osVersion": []
+                },
+                "destination": {
+                  "host": [
+                    {
+                      "name": "Example Host KS"
+                    }
+                  ],
+                  "site": [],
+                  "subnet": [],
+                  "ip": [],
+                  "ipRange": [],
+                  "globalIpRange": [
+                    {
+                      "name": "Example Global IP Range KS"
+                    }
+                  ],
+                  "networkInterface": [],
+                  "siteNetworkSubnet": [],
+                  "floatingSubnet": [],
+                  "user": [],
+                  "usersGroup": [],
+                  "group": [
+                    {
+                      "name": "Example Group KS"
+                    }
+                  ],
+                  "systemGroup": []
+                },
+                "application": {
+                  "application": [],
+                  "appCategory": [
+                    {
+                      "name": "Uncategorized"
+                    }
+                  ],
+                  "customApp": [
+                    {
+                      "name": "Example Custom App KS"
+                    }
+                  ],
+                  "customCategory": [],
+                  "sanctionedAppsCategory": [
+                    {
+                      "name": "Sanctioned Apps"
+                    }
+                  ],
+                  "domain": [],
+                  "fqdn": [],
+                  "ip": [],
+                  "subnet": [],
+                  "ipRange": [],
+                  "globalIpRange": []
+                },
+                "service": {
+                  "standard": [
+                    {
+                      "name": "HTTP(S)"
+                    },
+                    {
+                      "name": "DNS over TLS"
+                    }
+                  ],
+                  "custom": []
+                },
+                "action": "ALLOW",
+                "tracking": {
+                  "event": {
+                    "enabled": true
+                  },
+                  "alert": {
+                    "enabled": true,
+                    "frequency": "HOURLY",
+                    "subscriptionGroup": [
+                      {
+                        "name": "Example Subscription Group KS"
+                      }
+                    ],
+                    "webhook": [
+                      {
+                        "name": "Example Webhook KS"
+                      }
+                    ],
+                    "mailingList": [
+                      {
+                        "name": "Example Mailing List KS"
+                      }
+                    ]
+                  }
+                },
+                "schedule": {
+                  "activeOn": "ALWAYS",
+                  "customTimeframePolicySchedule": null,
+                  "customRecurringPolicySchedule": null
+                },
+                "direction": "BOTH",
+                "exceptions": []
+              },
+              "properties": []
             }
           ],
           "sections": [
             {
               "section_index": 1,
               "section_name": "Example WF Section",
-              "section_id": "00000000-0000-0000-0000-000000000021"
+              "section_id": "00000000-0000-0000-0000-000000000038"
             }
           ],
           "audit": {
@@ -127,7 +283,12 @@
             {
               "index_in_section": 1,
               "section_name": "Example WF Section",
-              "rule_name": "Example WF Rule"
+              "rule_name": "Example WF Rule Min"
+            },
+            {
+              "index_in_section": 2,
+              "section_name": "Example WF Section",
+              "rule_name": "Example WF Rule KS"
             }
           ],
           "sub_policies": []

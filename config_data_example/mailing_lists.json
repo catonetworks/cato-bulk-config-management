@@ -1,7 +1,16 @@
 [
   {
-    "id": "1000005",
-    "name": "Example Mailing List",
+    "id": "1000010",
+    "name": "Example Mailing List KS",
+    "address": [
+      "soc@example.com",
+      "noc@example.com"
+    ],
+    "admin": []
+  },
+  {
+    "id": "1000009",
+    "name": "Example Mailing List Min",
     "address": [
       "soc@example.com"
     ],

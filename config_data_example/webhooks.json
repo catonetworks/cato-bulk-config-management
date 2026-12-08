@@ -1,9 +1,18 @@
 [
   {
-    "id": "1000006",
-    "name": "Example Webhook",
+    "id": "1000012",
+    "name": "Example Webhook KS",
     "enabled": true,
-    "url": "https://webhook.example.com/endpoint",
+    "url": "https://webhook.example.com/kitchensink",
+    "requestMethod": "POST",
+    "relatedWebhookId": null,
+    "body": "{\"text\":\"example alert\"}"
+  },
+  {
+    "id": "1000011",
+    "name": "Example Webhook Min",
+    "enabled": true,
+    "url": "https://webhook.example.com/minimal",
     "requestMethod": "POST",
     "relatedWebhookId": null,
     "body": "{}"

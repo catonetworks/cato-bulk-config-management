@@ -1,12 +1,27 @@
 [
   {
-    "id": "1000018",
-    "name": "Example Group",
-    "description": "Example group",
+    "id": "1000041",
+    "name": "Example Group KS",
+    "description": "Kitchen-sink group",
     "members": [
       {
         "type": "SITE",
-        "name": "Example Site 1"
+        "name": "Example Site KS"
+      },
+      {
+        "type": "HOST",
+        "name": "Example Host KS"
+      }
+    ]
+  },
+  {
+    "id": "1000040",
+    "name": "Example Group Min",
+    "description": "Minimal group",
+    "members": [
+      {
+        "type": "SITE",
+        "name": "Example Site KS"
       }
     ]
   }

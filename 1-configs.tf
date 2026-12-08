@@ -9,10 +9,9 @@
 module "sites" {
   depends_on = [terraform_data.dependencies_ready]
   source     = "catonetworks/socket-bulk-sites/cato"
-  version    = "0.0.14"
+  version    = "0.0.17"
   # Local dev override (uncomment to use a local module clone):
-  # source = "../../../catonetworks/terraform-cato-socket-bulk-sites"
-  # version = "0.0.14"
+  # source = "../../catonetworks/terraform-cato-socket-bulk-sites"
 
   sites_json_file_path = "${var.config_data_dir}/socket_sites.json"
 }
